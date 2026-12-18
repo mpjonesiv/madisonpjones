@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Walden Pond AR</title>
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #info { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 12px 16px;
+      font: 15px/1.4 system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.6);
+      text-align: center; transition: opacity .4s; }
+    #info.hide { opacity: 0; pointer-events: none; }
+    #loading { position: fixed; top: 12px; left: 0; right: 0; text-align: center;
+      font: 14px system-ui, sans-serif; color: #fff; z-index: 10; text-shadow: 0 1px 3px #000; }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading model…</div>
+  <div id="info">Allow camera access, then point your camera at the
+    <a href="markers/dwell-marker.png" style="color:#8cf" target="_blank">DWELL marker</a>.
+    Drag with one finger to rotate. Pinch to scale.</div>
+
+  <a-scene embedded arjs="sourceType: webcam; detectionMode: mono; trackingMethod: best; debugUIEnabled: false;"
+           vr-mode-ui="enabled: false" renderer="logarithmicDepthBuffer: true; alpha: true"
+           gesture-detector>
+    <a-assets timeout="60000">
+      <a-asset-item id="walden" src="models/walden-pond.glb"></a-asset-item>
+    </a-assets>
+
+    <a-marker type="pattern" url="markers/dwell.patt" id="marker" emitevents="true">
+      <a-entity id="model" gltf-model="#walden" position="0 0 0" scale="1 1 1"></a-entity>
+      <a-light type="ambient" intensity="0.8"></a-light>
+      <a-light type="directional" position="1 3 2" intensity="1"></a-light>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
