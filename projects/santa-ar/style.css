@@ -1,0 +1,21 @@
+/* OpenAR Santa - styles. Plain CSS, no frameworks. */
+html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #0b1d3a; color: #fff; }
+.panel { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 16px; padding: 24px; text-align: center; }
+h1 { margin: 0; font-size: 1.8rem; }
+.small { font-size: .85rem; opacity: .8; max-width: 24em; }
+button { font: inherit; border: 0; border-radius: 14px; padding: 12px 18px; background: #d62828; color: #fff; }
+button.big { min-width: 16em; min-height: 56px; font-size: 1.1rem; }
+button.alt { background: #1b7f4b; }
+#stage { position: fixed; inset: 0; }
+#stage a-scene { position: absolute; inset: 0; }
+#hud { position: fixed; left: 0; right: 0; top: 0; z-index: 10; display: flex; gap: 8px;
+       align-items: center; justify-content: space-between; padding: 10px; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+#status { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(0,0,0,.65); font-size: 1rem; }
+#status.found { background: rgba(27,127,75,.9); }
+#status.lost  { background: rgba(214,40,40,.9); }
+#btn-exit { min-height: 44px; background: rgba(0,0,0,.65); }
+[hidden] { display: none !important; }
+/* AR.js puts its camera video in the body; keep it behind our HUD. */
+video#arjs-video { z-index: -1; }
