@@ -53,20 +53,13 @@
   function model(id, file, pos, extra, attrs) {
     return '<a-entity id="' + id + '" ' + (attrs || '') + 'gltf-model="url(models/' + file + ')" front-sided position="' + p3(pos) + '">' + (extra || '') + '</a-entity>';
   }
-  // Invisible sphere that catches taps. data-tap names what it does.
-  function hit(tap, radius, y) {
-    return '<a-sphere data-tap="' + tap + '" radius="' + radius + '" position="0 ' + (y || 0) + ' 0"' +
-           ' material="opacity: 0; transparent: true; depthWrite: false"></a-sphere>';
-  }
-
   function contentHTML(scale) {
     var h = '<a-entity id="root" visible="false" scale="' + scale + ' ' + scale + ' ' + scale + '">';
     CFG.objects.forEach(function (o) {
       if (!o.visibleAtStart) return; // later milestones (reindeer, victory, flight)
-      var extra = o.id === 'reset' ? hit('reset', 0.14, 0.08) : o.id === 'santa' ? hit('santa', 0.2, 0.15) : '';
-      h += model(o.id, o.model, o.position, extra);
+      h += model(o.id, o.model, o.position);
     });
-    CFG.gifts.forEach(function (g) { h += model(g.id, g.model, g.start, hit('gift:' + g.id, 0.13, 0.05)); });
+    CFG.gifts.forEach(function (g) { h += model(g.id, g.model, g.start); });
     for (var i = 0; i < CFG.lights.count; i++) { // counter lights, hidden until earned
       var lp = [CFG.lights.firstPosition[0] + i * CFG.lights.xStep, CFG.lights.firstPosition[1], CFG.lights.firstPosition[2]];
       h += model('light' + i, CFG.lights.model, lp, '', 'visible="false" ');
@@ -216,9 +209,19 @@
   function sayPrompt(text) { var p = document.getElementById('prompt'); p.textContent = text; p.hidden = !text; }
 
   function initGame(markerEl) {
-    gen++;
+    gen++; targets = [];
     game = { marker: markerEl, stage: 1, collected: 0, landed: 0, gifts: {}, sparks: [] };
-    CFG.gifts.forEach(function (g) { game.gifts[g.id] = { cfg: g, state: 'waiting' }; });
+    CFG.gifts.forEach(function (g) {
+      var rec = game.gifts[g.id] = { cfg: g, state: 'waiting' };
+      // Presents are about 0.12 m wide; the tap area is ~1.8x that.
+      addTarget({ id: g.id, radius: 0.11, lift: 0.05,
+                  eligible: function () { return rec.state === 'waiting'; },
+                  action: function () { collectGift(g.id); } });
+    });
+    addTarget({ id: 'reset', radius: 0.16, lift: 0.05, eligible: function () { return true; }, action: resetGame });
+    // Santa: his laugh arrives in Milestone 4. Registered now so taps on him are
+    // already caught (and can never fall through to something else).
+    addTarget({ id: 'santa', radius: 0.22, lift: 0.15, eligible: function () { return true; }, action: function () {} });
     sayPrompt('Loading...');
 
     // Show the scene only when every model has arrived, so it appears all at once.
@@ -249,7 +252,7 @@
     if (scene.canvas) bind(); else scene.addEventListener('render-target-loaded', bind);
   }
 
-  function endGame() { gen++; anims = []; game = null; sayPrompt(''); }
+  function endGame() { gen++; anims = []; targets = []; game = null; sayPrompt(''); }
 
   function promptFor() {
     if (!game) return '';
@@ -257,27 +260,75 @@
     return 'All six presents are in the sleigh! Great job, helper!';
   }
 
-  // Which tappable thing is under the finger? Uses a ray from the camera.
+  // ======================================================================
+  // TAP TARGETS (reusable: presents now, reindeer and Santa later)
+  //
+  // A "target" is anything the player can tap: { id, radius, lift, eligible, action }.
+  //   radius   generous tap size in model meters (about 1.8x the object)
+  //   lift     height above the object's origin where its middle is
+  //   eligible() true only while the object can be used (e.g. not yet collected)
+  //   action() what happens on a tap
+  //
+  // Picking is done on the SCREEN, not by shooting a 3D ray. For each eligible
+  // target we find where it appears on screen and how big its tap area is there.
+  // A tap is accepted if it lands inside that area, but the area is never
+  // smaller than MIN_TAP_PX (a small finger plus a little tracking wobble).
+  // If several areas overlap, the target whose centre is NEAREST the finger wins.
+  // Scenery (trees, snow, sign) is not a target, so it can never block a tap.
+  //
+  // Units: tap positions (clientX/clientY) and the canvas rectangle are both in
+  // CSS pixels, and we convert the 3D point to the same CSS pixels, so screen
+  // scaling and device pixel ratio cancel out.
+  // ======================================================================
+  var MIN_TAP_PX = 36;   // never smaller than this around a target centre
+  var MAX_TAP_PX = 90;   // and never huge, even when the model is close up
+  var targets = [];
+
+  function addTarget(t) { t.el = document.getElementById(t.id); targets.push(t); }
+
+  // Where is this target on screen? Returns { x, y, r } in CSS pixels, or null
+  // if it is hidden or behind the camera.
+  function screenSpot(t, scene) {
+    var obj = t.el.object3D;
+    for (var n = obj; n; n = n.parent) if (n.visible === false) return null; // hidden (also AR marker lost)
+    var cam = scene.camera, rect = scene.canvas.getBoundingClientRect();
+    var rootScale = document.getElementById('root').object3D.getWorldScale(new THREE.Vector3()).x;
+    var c = obj.localToWorld(new THREE.Vector3(0, t.lift, 0));
+    var right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(t.radius * rootScale);
+    var e = c.clone().add(right);
+    c.project(cam); e.project(cam);
+    if (c.z > 1 || c.z < -1) return null;
+    function sx(v) { return rect.left + (v.x + 1) / 2 * rect.width; }
+    function sy(v) { return rect.top + (1 - v.y) / 2 * rect.height; }
+    var r = Math.hypot(sx(e) - sx(c), sy(e) - sy(c));
+    return { x: sx(c), y: sy(c), r: Math.max(MIN_TAP_PX, Math.min(MAX_TAP_PX, r)) };
+  }
+
+  // Pick the nearest eligible target for a tap, or null.
+  function pickTarget(cx, cy, scene) {
+    var best = null, bestD = Infinity;
+    targets.forEach(function (t) {
+      if (!t.eligible()) return;
+      var s = screenSpot(t, scene);
+      if (!s) return;
+      var d = Math.hypot(cx - s.x, cy - s.y);
+      if (d <= s.r && d < bestD) { best = t; bestD = d; }
+    });
+    return best;
+  }
+
   function onTap(cx, cy, scene) {
     if (!game) return;
     // In AR, ignore taps while the marker is out of view (nothing is on screen).
     if (game.marker && !game.marker.object3D.visible) return;
-    var rect = scene.canvas.getBoundingClientRect();
-    var ndc = new THREE.Vector2(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
-    var rc = new THREE.Raycaster();
-    rc.setFromCamera(ndc, scene.camera);
-    var targets = [];
-    document.querySelectorAll('[data-tap]').forEach(function (el) { targets.push(el.object3D); });
-    var hits = rc.intersectObjects(targets, true);
-    if (!hits.length) return;
-    var o = hits[0].object;
-    while (o && !(o.el && o.el.dataset && o.el.dataset.tap)) o = o.parent;
-    if (!o) return;
-    var tap = o.el.dataset.tap;
-    if (tap.indexOf('gift:') === 0) collectGift(tap.slice(5));
-    else if (tap === 'reset') resetGame();
-    // 'santa' does nothing yet (his laugh arrives in Milestone 4).
+    // Double-tap guard: a second tap at nearly the same spot within 0.5 s is
+    // ignored, so an excited double tap cannot also grab a neighbouring present.
+    var now = performance.now();
+    if (lastTap && now - lastTap.t < 500 && Math.hypot(cx - lastTap.x, cy - lastTap.y) < 50) return;
+    var t = pickTarget(cx, cy, scene);
+    if (t) { lastTap = { x: cx, y: cy, t: now }; t.action(); }
   }
+  var lastTap = null;
 
   function collectGift(id) {
     var g = game && game.gifts[id];

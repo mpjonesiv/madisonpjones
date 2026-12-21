@@ -19,7 +19,7 @@
     {"id":"gift3","model":"gift_3.glb","start":[-0.36,0.006,0.38],"destination":[0.024,0.149,-0.255]},
     {"id":"gift4","model":"gift_4.glb","start":[0.30,0.006,0.38],"destination":[0.176,0.149,-0.255]},
     {"id":"gift5","model":"gift_5.glb","start":[0.04,0.006,0.57],"destination":[0.024,0.149,-0.105]},
-    {"id":"gift6","model":"gift_6.glb","start":[0.58,0.006,-0.23],"destination":[0.176,0.149,-0.105]}
+    {"id":"gift6","model":"gift_6.glb","start":[0.46,0.006,-0.06],"destination":[0.176,0.149,-0.105]}
   ],
   "reindeer":[
     {"id":"deer1","model":"reindeer.glb","start":[-0.54,0.006,0.14],"destination":[-0.04,0.006,0.166]},
