@@ -1,11 +1,11 @@
-﻿/*
- * OpenAR Santa - Milestone 1: tracking proof.
+/*
+ * OpenAR Santa - Milestones 1-2: tracking + present collection.
  *
  * What this file does, in plain words:
  *   1. Shows a start screen with two buttons.
  *   2. "Start AR" builds a scene that uses the phone camera and looks for the
- *      printed marker (markers/santa.patt). When it sees it, the snow base and
- *      one present appear on top of it.
+ *      printed marker (markers/santa.patt). When it sees it, the North Pole
+ *      scene appears on top of it. Tap a present: it hops into Santa's sleigh.
  *   3. "Preview" builds the same scene with NO camera. You drag to look around.
  *
  * Units: all positions in the model are in "model meters" (the snow base is
@@ -15,6 +15,7 @@
  *   ?marker=0.05778   measured width in meters of the black tracking square
  *   ?size=0.125       how big a model meter should look in real life
  *   ?debug=1          also show a bright cube on the marker center
+ *   ?dist=1.0         starting camera distance in Preview
  */
 (function () {
   'use strict';
@@ -30,10 +31,6 @@
   var AR_ROOT_SCALE = MODEL_SCALE_REAL / MARKER_WIDTH_M;
   var PREVIEW_ROOT_SCALE = 1; // preview uses real model meters
 
-  // Positions come from reference/game_config.json.
-  var SNOW_POS = '0 0 0';
-  var GIFT1_POS = '-0.53 0.006 0.13';
-
   // ---- Page elements ----------------------------------------------------
   var elStart = document.getElementById('start');
   var elStage = document.getElementById('stage');
@@ -47,13 +44,35 @@
   }
 
   // ---- The model content (same in both modes) ---------------------------
+  // Everything comes from config/game_config.json (positions in model meters).
+  // Models are plain <a-entity gltf-model="..."> elements so a reader can see
+  // exactly what is on screen. Invisible "hit" spheres make tapping forgiving.
+  var CFG = null; // filled in when config/game_config.json has loaded
+
+  function p3(a) { return a[0] + ' ' + a[1] + ' ' + a[2]; }
+  function model(id, file, pos, extra, attrs) {
+    return '<a-entity id="' + id + '" ' + (attrs || '') + 'gltf-model="url(models/' + file + ')" front-sided position="' + p3(pos) + '">' + (extra || '') + '</a-entity>';
+  }
+  // Invisible sphere that catches taps. data-tap names what it does.
+  function hit(tap, radius, y) {
+    return '<a-sphere data-tap="' + tap + '" radius="' + radius + '" position="0 ' + (y || 0) + ' 0"' +
+           ' material="opacity: 0; transparent: true; depthWrite: false"></a-sphere>';
+  }
+
   function contentHTML(scale) {
-    return '' +
-      '<a-entity id="root" scale="' + scale + ' ' + scale + ' ' + scale + '">' +
-        '<a-entity id="snow" gltf-model="url(models/snow_base.glb)" position="' + SNOW_POS + '"></a-entity>' +
-        '<a-entity id="gift1" gltf-model="url(models/gift_1.glb)" position="' + GIFT1_POS + '"></a-entity>' +
-        (DEBUG ? '<a-box position="0 0.1 0" width="0.2" height="0.2" depth="0.2" color="#ff00ff"></a-box>' : '') +
-      '</a-entity>';
+    var h = '<a-entity id="root" visible="false" scale="' + scale + ' ' + scale + ' ' + scale + '">';
+    CFG.objects.forEach(function (o) {
+      if (!o.visibleAtStart) return; // later milestones (reindeer, victory, flight)
+      var extra = o.id === 'reset' ? hit('reset', 0.14, 0.08) : o.id === 'santa' ? hit('santa', 0.2, 0.15) : '';
+      h += model(o.id, o.model, o.position, extra);
+    });
+    CFG.gifts.forEach(function (g) { h += model(g.id, g.model, g.start, hit('gift:' + g.id, 0.13, 0.05)); });
+    for (var i = 0; i < CFG.lights.count; i++) { // counter lights, hidden until earned
+      var lp = [CFG.lights.firstPosition[0] + i * CFG.lights.xStep, CFG.lights.firstPosition[1], CFG.lights.firstPosition[2]];
+      h += model('light' + i, CFG.lights.model, lp, '', 'visible="false" ');
+    }
+    if (DEBUG) h += '<a-box position="0 0.1 0" width="0.2" height="0.2" depth="0.2" color="#ff00ff"></a-box>';
+    return h + '</a-entity>';
   }
 
   var LIGHTS = '<a-entity light="type: ambient; intensity: 0.9"></a-entity>' +
@@ -62,12 +81,15 @@
   // ---- AR mode ----------------------------------------------------------
   function startAR() {
     mode = 'ar';
+    // Remove the solid page color so the camera video shows through (see style.css).
+    document.documentElement.classList.add('ar-mode');
+    document.body.classList.add('ar-mode');
     showStage();
     setStatus('Starting camera...');
     // AR.js requests the camera as soon as this scene is created,
     // which happens right after the user tapped the button.
     elStage.innerHTML =
-      '<a-scene embedded vr-mode-ui="enabled: false" renderer="logarithmicDepthBuffer: true"' +
+      '<a-scene embedded vr-mode-ui="enabled: false" renderer="alpha: true; antialias: true"' +
       ' arjs="trackingMethod: best; sourceType: webcam; patternRatio: 0.5; debugUIEnabled: false;' +
       ' cameraParametersUrl: lib/camera_para.dat; detectionMode: mono; maxDetectionRate: 60">' +
         LIGHTS +
@@ -84,6 +106,7 @@
     marker.addEventListener('markerLost', function () { setStatus('Marker lost - point the camera at the marker', 'lost'); });
     window.addEventListener('camera-error', onCameraError);
     setStatus('Point the camera at the marker');
+    initGame(marker);
   }
 
   function onCameraError() {
@@ -111,14 +134,30 @@
         contentHTML(PREVIEW_ROOT_SCALE) +
         '<a-entity id="rig" orbit-camera><a-entity camera="near: 0.05; far: 50"></a-entity></a-entity>' +
       '</a-scene>';
+    initGame(null);
   }
+
+  // The supplied GLBs mark every material "double sided". These are closed
+  // shapes, so the back faces are never needed, and drawing both sides of
+  // overlapping tree tiers can flicker (depth "z-fighting") on phone GPUs.
+  // This draws front faces only.
+  AFRAME.registerComponent('front-sided', {
+    init: function () {
+      this.el.addEventListener('model-loaded', function (e) {
+        e.detail.model.traverse(function (o) {
+          if (!o.isMesh) return;
+          [].concat(o.material).forEach(function (m) { m.side = THREE.FrontSide; m.needsUpdate = true; });
+        });
+      });
+    }
+  });
 
   // Tiny orbit control: drag = rotate, wheel / two-finger pinch = zoom.
   // Written by hand (no extra library) so it is easy to read.
   AFRAME.registerComponent('orbit-camera', {
     init: function () {
       var el = this.el, self = this;
-      this.yaw = 0.4; this.pitch = 0.45; this.dist = 2.2;
+      this.yaw = 0.4; this.pitch = 0.45; this.dist = parseFloat(params.get('dist')) || 2.2;
       this.pointers = {}; this.lastPinch = 0;
       function attach() {
         var canvas = el.sceneEl.canvas;
@@ -161,6 +200,173 @@
     }
   });
 
+  // ======================================================================
+  // GAME LOGIC (Milestone 2): collect six presents.
+  //
+  // States:  stage 1 = collecting presents,  stage 2 = all six collected
+  // (Milestone 3 will add the reindeer from stage 2).
+  // Each present is "waiting" -> "moving" -> "done". It changes to "moving"
+  // the instant it is tapped, so a second tap on it can never count twice.
+  // ======================================================================
+  var game = null;   // current game state, or null when not playing
+  var anims = [];    // running animations
+  var raf = 0;       // requestAnimationFrame handle
+  var gen = 0;       // "generation": bumps on reset/exit so stale animations stop
+
+  function sayPrompt(text) { var p = document.getElementById('prompt'); p.textContent = text; p.hidden = !text; }
+
+  function initGame(markerEl) {
+    gen++;
+    game = { marker: markerEl, stage: 1, collected: 0, landed: 0, gifts: {}, sparks: [] };
+    CFG.gifts.forEach(function (g) { game.gifts[g.id] = { cfg: g, state: 'waiting' }; });
+    sayPrompt('Loading...');
+
+    // Show the scene only when every model has arrived, so it appears all at once.
+    var root = document.getElementById('root');
+    var pending = [].slice.call(root.querySelectorAll('[gltf-model]'));
+    var left = pending.length;
+    function oneDone() { if (--left === 0) { root.setAttribute('visible', 'true'); sayPrompt(promptFor()); } }
+    pending.forEach(function (el) {
+      var done = false;
+      function fin() { if (!done) { done = true; oneDone(); } }
+      el.addEventListener('model-loaded', fin);
+      el.addEventListener('model-error', fin); // show the rest even if one fails
+    });
+
+    var scene = document.querySelector('a-scene');
+    var down = null;
+    function bind() {
+      var canvas = scene.canvas;
+      canvas.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; });
+      canvas.addEventListener('pointerup', function (e) {
+        // A tap = short and barely moved. A drag (turning the preview) is ignored.
+        if (!down || down.id !== e.pointerId) return;
+        var tap = performance.now() - down.t < 700 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12;
+        down = null;
+        if (tap) onTap(e.clientX, e.clientY, scene);
+      });
+    }
+    if (scene.canvas) bind(); else scene.addEventListener('render-target-loaded', bind);
+  }
+
+  function endGame() { gen++; anims = []; game = null; sayPrompt(''); }
+
+  function promptFor() {
+    if (!game) return '';
+    if (game.stage === 1) return 'Tap a present to put it in the sleigh. ' + game.collected + ' of 6';
+    return 'All six presents are in the sleigh! Great job, helper!';
+  }
+
+  // Which tappable thing is under the finger? Uses a ray from the camera.
+  function onTap(cx, cy, scene) {
+    if (!game) return;
+    // In AR, ignore taps while the marker is out of view (nothing is on screen).
+    if (game.marker && !game.marker.object3D.visible) return;
+    var rect = scene.canvas.getBoundingClientRect();
+    var ndc = new THREE.Vector2(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
+    var rc = new THREE.Raycaster();
+    rc.setFromCamera(ndc, scene.camera);
+    var targets = [];
+    document.querySelectorAll('[data-tap]').forEach(function (el) { targets.push(el.object3D); });
+    var hits = rc.intersectObjects(targets, true);
+    if (!hits.length) return;
+    var o = hits[0].object;
+    while (o && !(o.el && o.el.dataset && o.el.dataset.tap)) o = o.parent;
+    if (!o) return;
+    var tap = o.el.dataset.tap;
+    if (tap.indexOf('gift:') === 0) collectGift(tap.slice(5));
+    else if (tap === 'reset') resetGame();
+    // 'santa' does nothing yet (his laugh arrives in Milestone 4).
+  }
+
+  function collectGift(id) {
+    var g = game && game.gifts[id];
+    if (!g || g.state !== 'waiting') return;       // already collected or flying
+    g.state = 'moving';                            // mark FIRST, then animate
+    var slot = game.collected++;                   // light slots fill in collection order
+    sayPrompt(promptFor());
+    var el = document.getElementById(id), a = g.cfg.start, b = g.cfg.destination, myGen = gen;
+    // Light the next counter light now.
+    var light = document.getElementById('light' + slot);
+    if (light) { light.setAttribute('visible', 'true'); pulse(light.object3D, 1.0); }
+    animate(480, function (p) { // eased hop from start to the sleigh
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      el.object3D.position.set(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + Math.sin(Math.PI * p) * 0.18, a[2] + (b[2] - a[2]) * e);
+    }, function () {
+      if (myGen !== gen) return;
+      g.state = 'done';
+      pulse(el.object3D, 1.0);
+      sparkle(b);
+      if (++game.landed === CFG.gifts.length && game.stage === 1) { // happens exactly once
+        game.stage = 2;
+        sayPrompt(promptFor());
+      }
+    });
+  }
+
+  // Quick grow-and-shrink "pop".
+  function pulse(obj, base) {
+    animate(300, function (p) { var s = base * (1 + 0.35 * Math.sin(Math.PI * p)); obj.scale.set(s, s, s); },
+            function () { obj.scale.set(base, base, base); });
+  }
+
+  // A small burst of gold dots that fly out and fade away, then are removed.
+  function sparkle(pos) {
+    var root = document.getElementById('root'), dots = [], n = 8;
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('a-sphere');
+      d.setAttribute('radius', '0.014');
+      d.setAttribute('material', 'shader: flat; color: #ffd54a');
+      d.setAttribute('position', p3(pos));
+      root.appendChild(d); dots.push(d); game.sparks.push(d);
+    }
+    animate(550, function (p) {
+      dots.forEach(function (d, i) {
+        var ang = (i / n) * Math.PI * 2, r = 0.12 * p;
+        d.object3D.position.set(pos[0] + Math.cos(ang) * r, pos[1] + 0.03 + Math.sin(p * Math.PI) * 0.06, pos[2] + Math.sin(ang) * r);
+        var s = 1 - p; d.object3D.scale.set(s, s, s);
+      });
+    }, function () { dots.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); }); });
+  }
+
+  // Reset: stop every animation, put everything back, start fresh.
+  function resetGame() {
+    if (!game) return;
+    gen++; anims = [];                              // old animations can no longer finish
+    game.sparks.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); });
+    game.sparks = [];
+    game.stage = 1; game.collected = 0; game.landed = 0;
+    CFG.gifts.forEach(function (c) {
+      var el = document.getElementById(c.id), s = c.start;
+      game.gifts[c.id].state = 'waiting';
+      el.object3D.position.set(s[0], s[1], s[2]);
+      el.object3D.scale.set(1, 1, 1);
+    });
+    for (var i = 0; i < CFG.lights.count; i++) {
+      var l = document.getElementById('light' + i);
+      l.setAttribute('visible', 'false'); l.object3D.scale.set(1, 1, 1);
+    }
+    sayPrompt(promptFor());
+  }
+
+  // One shared animation loop. Each animation remembers the generation it
+  // started in; after a reset those are silently dropped.
+  function animate(dur, onUpdate, onDone) {
+    anims.push({ gen: gen, t0: performance.now(), dur: dur, update: onUpdate, done: onDone });
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    raf = 0;
+    var cur = anims; anims = [];
+    cur.forEach(function (a) {
+      if (a.gen !== gen) return;
+      var p = Math.max(0, Math.min(1, (performance.now() - a.t0) / a.dur));
+      a.update(p);
+      if (p < 1) anims.push(a); else if (a.done) a.done();
+    });
+    if (anims.length) raf = requestAnimationFrame(tick);
+  }
+
   // ---- Showing / leaving ------------------------------------------------
   function showStage() {
     elStart.hidden = true; elStage.hidden = false; elHud.hidden = false;
@@ -168,7 +374,10 @@
 
   // Stop the camera: end every video track, remove AR.js's video element.
   function stopAR() {
+    endGame();
     window.removeEventListener('camera-error', onCameraError);
+    document.documentElement.classList.remove('ar-mode');
+    document.body.classList.remove('ar-mode');
     var v = document.getElementById('arjs-video');
     if (v && v.srcObject) { v.srcObject.getTracks().forEach(function (t) { t.stop(); }); }
     if (v) v.remove();
@@ -180,17 +389,23 @@
   }
 
   function exit() {
-    if (mode === 'ar') stopAR(); else elStage.innerHTML = '';
+    if (mode === 'ar') stopAR(); else { endGame(); elStage.innerHTML = ''; }
     mode = null;
     elStage.hidden = true; elHud.hidden = true; elStart.hidden = false;
   }
 
-  document.getElementById('btn-ar').addEventListener('click', startAR);
-  document.getElementById('btn-preview').addEventListener('click', startPreview);
+  // Load the game description first, then enable the buttons.
+  var btnAR = document.getElementById('btn-ar'), btnPreview = document.getElementById('btn-preview');
+  btnAR.addEventListener('click', startAR);
+  btnPreview.addEventListener('click', startPreview);
+  document.getElementById('btn-reset').addEventListener('click', resetGame);
   document.getElementById('btn-exit').addEventListener('click', exit);
 
-  // Testing shortcut: ?mode=preview opens the preview directly (never AR,
-  // because the camera must only start from a tap).
-  if (params.get('mode') === 'preview') startPreview();
+  fetch('config/game_config.json').then(function (r) { return r.json(); }).then(function (c) {
+    CFG = c;
+    btnAR.disabled = false; btnPreview.disabled = false;
+    // Testing shortcut: ?mode=preview opens the preview directly (never AR,
+    // because the camera must only start from a tap).
+    if (params.get('mode') === 'preview') startPreview();
+  });
 })();
-

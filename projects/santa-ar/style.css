@@ -1,4 +1,4 @@
-/* OpenAR Santa - styles. Plain CSS, no frameworks. */
+﻿/* OpenAR Santa - styles. Plain CSS, no frameworks. */
 html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #0b1d3a; color: #fff; }
 .panel { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
          justify-content: center; gap: 16px; padding: 24px; text-align: center; }
@@ -7,7 +7,7 @@ h1 { margin: 0; font-size: 1.8rem; }
 button { font: inherit; border: 0; border-radius: 14px; padding: 12px 18px; background: #d62828; color: #fff; }
 button.big { min-width: 16em; min-height: 56px; font-size: 1.1rem; }
 button.alt { background: #1b7f4b; }
-#stage { position: fixed; inset: 0; }
+#stage { position: fixed; inset: 0; z-index: 1; background: transparent; }
 #stage a-scene { position: absolute; inset: 0; }
 #hud { position: fixed; left: 0; right: 0; top: 0; z-index: 10; display: flex; gap: 8px;
        align-items: center; justify-content: space-between; padding: 10px; pointer-events: none; }
@@ -17,5 +17,18 @@ button.alt { background: #1b7f4b; }
 #status.lost  { background: rgba(214,40,40,.9); }
 #btn-exit { min-height: 44px; background: rgba(0,0,0,.65); }
 [hidden] { display: none !important; }
-/* AR.js puts its camera video in the body; keep it behind our HUD. */
-video#arjs-video { z-index: -1; }
+/* AR MODE: the camera <video> that AR.js adds to <body> must show through.
+   Stack order, back to front: video (0) < #stage canvas (1) < HUD (10).
+   The solid page color is removed in AR mode so nothing paints over the video. */
+html.ar-mode, body.ar-mode { background: transparent; }
+video#arjs-video { z-index: 0 !important; }
+body.ar-mode a-scene, body.ar-mode .a-canvas, body.ar-mode canvas { background: transparent !important; }
+
+html.ar-mode, body.ar-mode { overflow: hidden; }
+
+/* Milestone 2: prompt line and reset button. */
+#hud .btns { display: flex; gap: 8px; }
+#btn-reset { min-height: 44px; background: rgba(0,0,0,.65); }
+#prompt { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 10; margin: 0;
+          padding: 12px 18px; border-radius: 14px; background: rgba(0,0,0,.7); font-size: 1.15rem;
+          text-align: center; max-width: 90vw; }

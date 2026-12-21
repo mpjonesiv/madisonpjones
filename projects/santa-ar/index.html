@@ -13,8 +13,8 @@
   <main id="start" class="panel">
     <h1>Help Santa Save Christmas!</h1>
     <p>Milestone 1: tracking test</p>
-    <button id="btn-ar" class="big" type="button">Start AR (uses camera)</button>
-    <button id="btn-preview" class="big alt" type="button">Preview on screen (no camera)</button>
+    <button id="btn-ar" class="big" type="button" disabled>Start AR (uses camera)</button>
+    <button id="btn-preview" class="big alt" type="button" disabled>Preview on screen (no camera)</button>
     <p class="small">The camera is only used when you tap Start AR. Nothing is recorded or uploaded.</p>
   </main>
 
@@ -24,8 +24,13 @@
   <!-- On-screen status and controls (screen-reader friendly). -->
   <div id="hud" hidden>
     <p id="status" role="status" aria-live="polite"></p>
-    <button id="btn-exit" type="button">Exit</button>
+    <div class="btns">
+      <button id="btn-reset" type="button">Reset</button>
+      <button id="btn-exit" type="button">Exit</button>
+    </div>
   </div>
+  <!-- Plain-text prompt for the child's helper and for screen readers. -->
+  <p id="prompt" role="status" aria-live="polite" hidden></p>
 
   <script src="game.js"></script>
 </body>
