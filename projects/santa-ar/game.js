@@ -56,9 +56,11 @@
   function contentHTML(scale) {
     var h = '<a-entity id="root" visible="false" scale="' + scale + ' ' + scale + ' ' + scale + '">';
     CFG.objects.forEach(function (o) {
-      if (!o.visibleAtStart) return; // later milestones (reindeer, victory, flight)
-      h += model(o.id, o.model, o.position);
+      // Later-stage objects (reindeer sign, victory sign, flying team) are
+      // loaded now but stay hidden until their stage.
+      h += model(o.id, o.model, o.position, '', o.visibleAtStart ? '' : 'visible="false" ');
     });
+    CFG.reindeer.forEach(function (d) { h += model(d.id, d.model, d.start, '', 'visible="false" '); });
     CFG.gifts.forEach(function (g) { h += model(g.id, g.model, g.start); });
     for (var i = 0; i < CFG.lights.count; i++) { // counter lights, hidden until earned
       var lp = [CFG.lights.firstPosition[0] + i * CFG.lights.xStep, CFG.lights.firstPosition[1], CFG.lights.firstPosition[2]];
@@ -72,7 +74,18 @@
                '<a-entity light="type: directional; intensity: 0.8" position="1 3 2"></a-entity>';
 
   // ---- AR mode ----------------------------------------------------------
+  // AR.js is loaded only when AR starts (see index.html for why).
   function startAR() {
+    if (window.ARjsLoaded) { buildAR(); return; }
+    btnAR.disabled = true;
+    var s = document.createElement('script');
+    s.src = 'lib/aframe-ar-3.4.5.js';
+    s.onload = function () { window.ARjsLoaded = true; btnAR.disabled = false; buildAR(); };
+    s.onerror = function () { btnAR.disabled = false; onCameraError(); };
+    document.head.appendChild(s);
+  }
+
+  function buildAR() {
     mode = 'ar';
     // Remove the solid page color so the camera video shows through (see style.css).
     document.documentElement.classList.add('ar-mode');
@@ -102,13 +115,12 @@
     initGame(marker);
   }
 
+  // Camera refused or missing: reload without AR.js and show a note.
   function onCameraError() {
     stopAR();
-    mode = null;
-    elStart.hidden = false;
-    elStage.hidden = true;
-    elHud.hidden = true;
-    var old = document.getElementById('cam-note'); if (old) old.remove();
+    location.replace(location.pathname + '?nocam=1');
+  }
+  function showCameraNote() {
     var note = document.createElement('p');
     note.className = 'small';
     note.id = 'cam-note';
@@ -203,14 +215,13 @@
   // ======================================================================
   var game = null;   // current game state, or null when not playing
   var anims = [];    // running animations
-  var raf = 0;       // requestAnimationFrame handle
   var gen = 0;       // "generation": bumps on reset/exit so stale animations stop
 
   function sayPrompt(text) { var p = document.getElementById('prompt'); p.textContent = text; p.hidden = !text; }
 
   function initGame(markerEl) {
     gen++; targets = [];
-    game = { marker: markerEl, stage: 1, collected: 0, landed: 0, gifts: {}, sparks: [] };
+    game = { marker: markerEl, stage: 1, collected: 0, landed: 0, gifts: {}, deer: {}, deerLanded: 0, deerCollected: 0, sparks: [] };
     CFG.gifts.forEach(function (g) {
       var rec = game.gifts[g.id] = { cfg: g, state: 'waiting' };
       // Presents are about 0.12 m wide; the tap area is ~1.8x that.
@@ -218,10 +229,17 @@
                   eligible: function () { return rec.state === 'waiting'; },
                   action: function () { collectGift(g.id); } });
     });
+    // Reindeer use the same target system. They can only be tapped in stage 2.
+    CFG.reindeer.forEach(function (d) {
+      var rec = game.deer[d.id] = { cfg: d, state: 'waiting' };
+      addTarget({ id: d.id, radius: 0.17, lift: 0.1,
+                  eligible: function () { return game.stage === 2 && rec.state === 'waiting'; },
+                  action: function () { collectDeer(d.id); } });
+    });
     addTarget({ id: 'reset', radius: 0.16, lift: 0.05, eligible: function () { return true; }, action: resetGame });
     // Santa: his laugh arrives in Milestone 4. Registered now so taps on him are
     // already caught (and can never fall through to something else).
-    addTarget({ id: 'santa', radius: 0.22, lift: 0.15, eligible: function () { return true; }, action: function () {} });
+    addTarget({ id: 'santa', radius: 0.22, lift: 0.15, eligible: function () { return game.stage < 3; }, action: function () {} });
     sayPrompt('Loading...');
 
     // Show the scene only when every model has arrived, so it appears all at once.
@@ -257,7 +275,8 @@
   function promptFor() {
     if (!game) return '';
     if (game.stage === 1) return 'Tap a present to put it in the sleigh. ' + game.collected + ' of 6';
-    return 'All six presents are in the sleigh! Great job, helper!';
+    if (game.stage === 2) return 'All presents are in! Now tap the reindeer. ' + game.deerCollected + ' of 4';
+    return 'You saved Christmas! Hooray!';
   }
 
   // ======================================================================
@@ -350,8 +369,79 @@
       sparkle(b);
       if (++game.landed === CFG.gifts.length && game.stage === 1) { // happens exactly once
         game.stage = 2;
-        sayPrompt(promptFor());
+        enterStage2();
       }
+    });
+  }
+
+  // ======================================================================
+  // MILESTONE 3: reindeer and takeoff
+  //   stage 2: reindeer appear; each tapped one walks to its harness spot.
+  //   stage 3: once the 4th is in place, the loose pieces are swapped for one
+  //            ready-made model (flying_team_static.glb) in a single step,
+  //            and it flies in a gentle loop until Reset.
+  // ======================================================================
+  function show(id, on) { document.getElementById(id).setAttribute('visible', on ? 'true' : 'false'); }
+
+  function enterStage2() {
+    CFG.reindeer.forEach(function (d) { show(d.id, true); });
+    show('instructions', false);
+    show('reindeerInstructions', true);
+    sayPrompt(promptFor());
+  }
+
+  function collectDeer(id) {
+    var d = game && game.deer[id];
+    if (!d || d.state !== 'waiting' || game.stage !== 2) return; // not tappable
+    d.state = 'moving';                          // reserve it first, then animate
+    game.deerCollected++;
+    sayPrompt(promptFor());
+    var el = document.getElementById(id), a = d.cfg.start, b = d.cfg.destination, myGen = gen;
+    animate(650, function (p) { // eased hop to the harness position
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      el.object3D.position.set(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + Math.sin(Math.PI * p) * 0.12, a[2] + (b[2] - a[2]) * e);
+    }, function () {
+      if (myGen !== gen) return;
+      d.state = 'done';
+      pulse(el.object3D, 1.0);
+      sparkle(b);
+      if (++game.deerLanded === CFG.reindeer.length && game.stage === 2) { // exactly once
+        game.stage = 3;
+        startFlight();
+      }
+    });
+  }
+
+  // Swap the separate pieces for the finished flying team, all in one step.
+  function startFlight() {
+    ['sleigh', 'santa', 'reindeerInstructions'].forEach(function (id) { show(id, false); });
+    CFG.gifts.forEach(function (g) { show(g.id, false); });
+    CFG.reindeer.forEach(function (d) { show(d.id, false); });
+    show('flight', true);
+    show('victory', true);
+    sayPrompt(promptFor());
+    // Preview only: pull the camera back so the whole flight stays in view.
+    var rig = document.getElementById('rig');
+    if (rig && rig.components['orbit-camera']) { var oc = rig.components['orbit-camera']; oc.dist = Math.max(oc.dist, 3.4); oc.apply(); }
+
+    var F = CFG.flight, flight = document.getElementById('flight').object3D;
+    var pivot = F.bindPivot, t0 = performance.now(), TWO_PI = Math.PI * 2;
+    flight.position.set(pivot[0], pivot[1], pivot[2]);
+    flight.rotation.set(0, 0, 0);
+    // Shortest turn from angle a to angle b.
+    function turn(a, b, k) { var d = Math.atan2(Math.sin(b - a), Math.cos(b - a)); return a + d * k; }
+    // One loop: rise gently for takeoffSeconds, while joining a circle around the
+    // middle of the scene. Position and heading are plain math, no skeleton.
+    animate(1e9, function () {
+      var t = (performance.now() - t0) / 1000;
+      var up = Math.min(1, t / F.takeoffSeconds);
+      var e = up * up * (3 - 2 * up);                       // smooth start and finish
+      var th = TWO_PI * t / F.orbitSeconds;                 // angle around the circle
+      var ox = pivot[0] + F.radius * Math.sin(th), oz = F.radius * Math.cos(th);
+      var bob = F.bob * Math.sin(TWO_PI * t / 4) * e;
+      flight.position.set(pivot[0] + (ox - pivot[0]) * e, F.height * e + bob, pivot[2] + (oz - pivot[2]) * e);
+      var heading = Math.atan2(Math.cos(th), -Math.sin(th)); // direction of travel; model faces +Z
+      flight.rotation.y = turn(0, heading, e);
     });
   }
 
@@ -397,11 +487,25 @@
       var l = document.getElementById('light' + i);
       l.setAttribute('visible', 'false'); l.object3D.scale.set(1, 1, 1);
     }
+    // Reindeer, flight and signs back to their starting state.
+    game.deerLanded = 0; game.deerCollected = 0;
+    CFG.reindeer.forEach(function (d) {
+      var el = document.getElementById(d.id), s = d.start;
+      game.deer[d.id].state = 'waiting';
+      el.object3D.position.set(s[0], s[1], s[2]); el.object3D.scale.set(1, 1, 1);
+      show(d.id, false);
+    });
+    var fl = document.getElementById('flight').object3D, pv = CFG.flight.bindPivot;
+    fl.position.set(pv[0], pv[1], pv[2]); fl.rotation.set(0, 0, 0);
+    ['flight', 'victory', 'reindeerInstructions'].forEach(function (id) { show(id, false); });
+    ['sleigh', 'santa', 'instructions'].forEach(function (id) { show(id, true); });
+    CFG.gifts.forEach(function (g) { show(g.id, true); });
     sayPrompt(promptFor());
   }
 
   // One shared animation loop. Each animation remembers the generation it
   // started in; after a reset those are silently dropped.
+  var raf = 0;       // requestAnimationFrame handle
   function animate(dur, onUpdate, onDone) {
     anims.push({ gen: gen, t0: performance.now(), dur: dur, update: onUpdate, done: onDone });
     if (!raf) raf = requestAnimationFrame(tick);
@@ -440,7 +544,10 @@
   }
 
   function exit() {
-    if (mode === 'ar') stopAR(); else { endGame(); elStage.innerHTML = ''; }
+    // Leaving AR reloads the page: the camera is fully released, and Preview
+    // works again without AR.js loaded.
+    if (mode === 'ar') { stopAR(); location.reload(); return; }
+    endGame(); elStage.innerHTML = '';
     mode = null;
     elStage.hidden = true; elHud.hidden = true; elStart.hidden = false;
   }
@@ -457,6 +564,7 @@
     btnAR.disabled = false; btnPreview.disabled = false;
     // Testing shortcut: ?mode=preview opens the preview directly (never AR,
     // because the camera must only start from a tap).
+    if (params.get('nocam') === '1') showCameraNote();
     if (params.get('mode') === 'preview') startPreview();
   });
 })();

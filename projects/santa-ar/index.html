@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,7 +6,8 @@
   <title>Help Santa Save Christmas! (OpenAR)</title>
   <link rel="stylesheet" href="style.css">
   <script src="lib/aframe-1.3.0.min.js"></script>
-  <script src="lib/aframe-ar-3.4.5.js"></script>
+  <!-- AR.js (lib/aframe-ar-3.4.5.js) is loaded by game.js only when Start AR is tapped,
+       because once loaded it turns on the camera in every scene, even Preview. -->
 </head>
 <body>
   <!-- START SCREEN. Nothing here touches the camera. -->
