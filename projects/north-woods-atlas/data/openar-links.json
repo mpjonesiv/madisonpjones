@@ -1,0 +1,89 @@
+[
+ {
+  "schemaVersion": 1,
+  "experienceId": "track_changes",
+  "poiId": "tracks",
+  "projectId": "north-woods",
+  "title": "Track Changes",
+  "subtitle": "Seasonal ecology of an ephemeral woodland pool",
+  "summary": "Tire tracks along a historic driftway near the former West Kingston Town Dump area can hold water and form a small, temporary woodland pool. Track Changes follows how a pool like this might fill, dry, collect leaves and freeze across a year, and how human disturbance can shape small wetland habitats.",
+  "publication": "in-development",
+  "contentStatus": "in-development",
+  "locationConfidence": "illustrative",
+  "locationAssociation": "interpretive",
+  "launchPath": "track_changes/index.html",
+  "launchUrl": null,
+  "returnUrl": "index.html",
+  "trackingModes": [
+   "remote-3d",
+   "marker"
+  ],
+  "seasonKeys": [
+   "Spring",
+   "Summer",
+   "Autumn",
+   "Winter"
+  ],
+  "seasonalOverview": [
+   {
+    "season": "Spring",
+    "text": "Rain and snowmelt can fill the ruts with shallow standing water."
+   },
+   {
+    "season": "Summer",
+    "text": "The water draws down. The tracks may hold damp soil, or dry out."
+   },
+   {
+    "season": "Autumn",
+    "text": "Fallen leaves collect in the ruts. Rain may start to refill them."
+   },
+   {
+    "season": "Winter",
+    "text": "One possible state: a thin skin of ice. Ice and snow are not guaranteed."
+   }
+  ],
+  "seasonalNote": "This is one possible year, drawn from general knowledge of temporary pools. Real timing varies from year to year. An ecologist has not yet reviewed it for this site.",
+  "preview": {
+   "src": null,
+   "alt": null,
+   "caption": null,
+   "status": ""
+  },
+  "accessibility": {
+   "textAlternative": true,
+   "worksWithoutCamera": true,
+   "captionsAvailable": false,
+   "summary": "A text version and a 3D demonstration on this site work without a camera or AR. The AR page is made by OpenAR; its keyboard, screen reader and reduced-motion behaviour have not been checked by the Atlas."
+  },
+  "alternatives": [
+   {
+    "type": "text",
+    "title": "Read the text version",
+    "url": "experiences/track-changes.html",
+    "description": "Seasons, provenance and limits, in plain text."
+   },
+   {
+    "type": "remote-3d",
+    "title": "View the simple 3D demonstration",
+    "url": "experiences/view.html?id=tracks",
+    "description": "No camera needed."
+   }
+  ],
+  "provenance": {
+   "location": "The pin is illustrative, not surveyed. It is not one of the true vernal pools and is kept separate from Vernal pool 1 and the unlocated Vernal pool 2. The exact site and photo-station coordinates are still to be confirmed.",
+   "history": "The link to a historic driftway and the West Kingston Town Dump area comes from the DWELL project's account of the site. It is not independently verified here. See the related Unintended Ecologies entry for the EPA documents about the disposal area.",
+   "models": "The seasonal models are stylized ecological composites inspired by two scans with different footprints. They are not surveyed terrain. Water and ice levels are illustrative, not measured."
+  },
+  "related": [
+   {
+    "title": "Unintended Ecologies (western site)",
+    "url": "experiences/west-ecologies.html"
+   }
+  ],
+  "sources": [],
+  "license": {
+   "status": "not yet assigned",
+   "notes": ""
+  }
+ }
+]

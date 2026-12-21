@@ -1,0 +1,5 @@
+// Public, remotely loaded historical stone-wall linework. Not a redistribution.
+import {project,bounds} from './landscape.js';
+export const WALL_LAYER='https://services5.arcgis.com/ilvOamkQCWQM5KB8/ArcGIS/rest/services/Historical_Features_in_URI_North_Woods_WFL1/FeatureServer/6';
+export async function fetchWalls(timeout=8000){try{const r=await fetch(WALL_LAYER+'/query?where=1%3D1&outFields=OBJECTID&outSR=4326&f=geojson',{signal:AbortSignal.timeout(timeout)});if(!r.ok)return [];const j=await r.json();return (j.features||[]).flatMap(f=>f.geometry?.type==='LineString'?[f.geometry.coordinates.map(project)]:f.geometry?.type==='MultiLineString'?f.geometry.coordinates.map(l=>l.map(project)):[]).filter(p=>p.length>1)}catch{return []}}
+export function wallSamples(lines,step=.72){const samples=[];for(const line of lines){for(let i=1;i<line.length;i++){let a=line[i-1],b=line[i],dx=b[0]-a[0],dz=b[1]-a[1],d=Math.hypot(dx,dz),n=Math.max(1,Math.ceil(d/step));for(let j=0;j<n;j++){let x=a[0]+dx*j/n,z=a[1]+dz*j/n;if(Math.abs(x)>bounds.x-1||Math.abs(z)>bounds.z-1)continue;samples.push([x,z,Math.atan2(-dz,dx)])}}}return samples}

@@ -1,0 +1,1142 @@
+{
+ "schemaVersion": 1,
+ "verifiedOn": "2026-12-21",
+ "areas": [
+  {
+   "id": "narragansett-story-walk",
+   "order": 1,
+   "title": "Narragansett Story Walk",
+   "tagline": "\"How Birds Got Their Song\", told along the Blue Trail",
+   "summary": "A story walk in four stops along the Blue Trail, narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum. The stops are on the atlas map. The story itself stays on the original DWELL Lab pages.",
+   "note": "Narragansett cultural content. This atlas only links to the original pages. It does not copy, summarize, re-record or move the story."
+  },
+  {
+   "id": "track-changes",
+   "order": 2,
+   "title": "Track Changes",
+   "tagline": "Seasonal ecology of an ephemeral woodland pool",
+   "summary": "How tire tracks along a historic driftway can hold water and make a small, temporary pool. The AR version is in development. A text version and a simple 3D demonstration are available now."
+  },
+  {
+   "id": "write-out",
+   "order": 3,
+   "title": "Write Out",
+   "tagline": "Writing, observing and gathering in the North Woods",
+   "summary": "Write Out is an annual celebration of writing hosted by URI's Department of Public and Professional Writing with campus and community partners. In recent years it has brought students, faculty, staff and community members into the North Woods to write field notes and poems together."
+  },
+  {
+   "id": "field-guide",
+   "order": 4,
+   "title": "North Woods Field Guide",
+   "tagline": "A people's field guide in words and images",
+   "summary": "A DWELL Lab project, in partnership with ecoRI, to make a multimedia guide to the North Woods. It mixes scientific, creative and journalistic writing and art, and is modeled on the Cascadia Field Guide. Write Out writing is one way people contribute."
+  },
+  {
+   "id": "blue-trail-ar",
+   "order": 5,
+   "title": "Blue Trail AR walking tour",
+   "tagline": "The original DWELL Lab tour along the Blue Trail",
+   "summary": "The North Woods Project's augmented reality walking tour and its map, as published by DWELL Lab. This atlas links to the original materials. It does not rebuild them."
+  },
+  {
+   "id": "voices",
+   "order": 6,
+   "title": "Voices of the North Woods",
+   "tagline": "Interviews recorded in June 2022",
+   "summary": "Documentary interviews recorded in June 2022. The recordings exist. Transcripts and editorial selections are still being prepared, so nothing is shown yet."
+  },
+  {
+   "id": "north-woods-sound",
+   "order": 7,
+   "title": "The North Woods Sound",
+   "tagline": "A soundscape of the forest",
+   "summary": "A soundscape recording of the North Woods. It is not available yet."
+  },
+  {
+   "id": "field-footage",
+   "order": 8,
+   "title": "Drone and field research footage",
+   "tagline": "Short excerpts from the air and in the field",
+   "summary": "Short, captioned video excerpts of the North Woods from drone and field research. Nothing is available yet."
+  },
+  {
+   "id": "about-the-project",
+   "order": 9,
+   "title": "About the North Woods Project",
+   "tagline": "The classroom in the forest",
+   "summary": "The North Woods Project combines augmented reality, web development and digital mapping into a \"classroom in the forest\" for URI's ~300-acre North Woods. It is led by DWELL Lab."
+  }
+ ],
+ "items": [
+  {
+   "id": "nwsw_intro",
+   "area": "narragansett-story-walk",
+   "order": 1,
+   "type": "external-story",
+   "status": "available",
+   "title": "Stop 1: Introduction (POI 2)",
+   "summary": "Introduces the narrator and the story. Opens on the original DWELL Lab page.",
+   "location": {
+    "poiId": "poi2",
+    "confidence": "DWELL Lab map",
+    "note": "Placed where the DWELL Lab map places it."
+   },
+   "links": [
+    {
+     "label": "Open the original DWELL Lab page",
+     "url": "https://web.uri.edu/dwell/projects/north-woods/poi2/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Author and narrator",
+     "name": "Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator, Tomaquag Museum"
+    },
+    {
+     "role": "Recorded and produced by",
+     "name": "Erin Edmonds"
+    },
+    {
+     "role": "Presented by",
+     "name": "DWELL Lab, University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Narragansett story. Do not reproduce, rewrite or relocate without explicit authorization."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The official page says a complete recording and transcript are on the DWELL Lab pages."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/projects/north-woods/poi2/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "nwsw_part1",
+   "area": "narragansett-story-walk",
+   "order": 2,
+   "type": "external-story",
+   "status": "available",
+   "title": "Stop 2: Part 1 (POI 3)",
+   "summary": "The first part of the story. Opens on the original DWELL Lab page.",
+   "location": {
+    "poiId": "poi3",
+    "confidence": "DWELL Lab map",
+    "note": "Placed where the DWELL Lab map places it."
+   },
+   "links": [
+    {
+     "label": "Open the original DWELL Lab page",
+     "url": "https://web.uri.edu/dwell/projects/north-woods/poi3/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Author and narrator",
+     "name": "Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator, Tomaquag Museum"
+    },
+    {
+     "role": "Recorded and produced by",
+     "name": "Erin Edmonds"
+    },
+    {
+     "role": "Presented by",
+     "name": "DWELL Lab, University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Narragansett story. Do not reproduce, rewrite or relocate without explicit authorization."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The official page says a complete recording and transcript are on the DWELL Lab pages."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/projects/north-woods/poi3/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "nwsw_part2",
+   "area": "narragansett-story-walk",
+   "order": 3,
+   "type": "external-story",
+   "status": "available",
+   "title": "Stop 3: Part 2 (POI 4)",
+   "summary": "The second part of the story. Opens on the original DWELL Lab page.",
+   "location": {
+    "poiId": "poi4",
+    "confidence": "DWELL Lab map",
+    "note": "Placed where the DWELL Lab map places it."
+   },
+   "links": [
+    {
+     "label": "Open the original DWELL Lab page",
+     "url": "https://web.uri.edu/dwell/projects/north-woods/poi4/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Author and narrator",
+     "name": "Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator, Tomaquag Museum"
+    },
+    {
+     "role": "Recorded and produced by",
+     "name": "Erin Edmonds"
+    },
+    {
+     "role": "Presented by",
+     "name": "DWELL Lab, University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Narragansett story. Do not reproduce, rewrite or relocate without explicit authorization."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The official page says a complete recording and transcript are on the DWELL Lab pages."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/projects/north-woods/poi4/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "nwsw_part3",
+   "area": "narragansett-story-walk",
+   "order": 4,
+   "type": "external-story",
+   "status": "available",
+   "title": "Stop 4: Part 3, the final part (POI 5)",
+   "summary": "The third and last part of the story. Opens on the original DWELL Lab page.",
+   "location": {
+    "poiId": "poi5",
+    "confidence": "DWELL Lab map",
+    "note": "Placed where the DWELL Lab map places it."
+   },
+   "links": [
+    {
+     "label": "Open the original DWELL Lab page",
+     "url": "https://web.uri.edu/dwell/projects/north-woods/poi5/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Author and narrator",
+     "name": "Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator, Tomaquag Museum"
+    },
+    {
+     "role": "Recorded and produced by",
+     "name": "Erin Edmonds"
+    },
+    {
+     "role": "Presented by",
+     "name": "DWELL Lab, University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Narragansett story. Do not reproduce, rewrite or relocate without explicit authorization."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The official page says a complete recording and transcript are on the DWELL Lab pages."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/projects/north-woods/poi5/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "track_changes_ar",
+   "area": "track-changes",
+   "order": 1,
+   "type": "ar",
+   "status": "forthcoming",
+   "title": "Track Changes in AR",
+   "summary": "The seasonal AR experience, made with OpenAR, is in development and cannot be opened yet.",
+   "experienceId": "track_changes",
+   "location": {
+    "poiId": "tracks",
+    "confidence": "illustrative",
+    "note": "The pin is illustrative, not surveyed."
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "not yet cleared",
+    "notes": ""
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "A text version and a 3D demonstration work without a camera."
+   },
+   "provenance": {
+    "source": "this atlas",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "track_changes_text",
+   "showInRelated": false,
+   "area": "track-changes",
+   "order": 2,
+   "type": "resource",
+   "status": "available",
+   "title": "Track Changes: text version",
+   "summary": "The seasons, the provenance and the limits, in plain text. No camera or 3D needed.",
+   "location": {
+    "poiId": "tracks",
+    "confidence": "illustrative",
+    "note": "The pin is illustrative, not surveyed."
+   },
+   "links": [
+    {
+     "label": "Read the text version",
+     "url": "experiences/track-changes.html",
+     "kind": "local"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Made for",
+     "name": "North Woods Atlas, DWELL Lab research preview"
+    }
+   ],
+   "rights": {
+    "status": "atlas-original",
+    "notes": ""
+   },
+   "accessibility": {
+    "textAlternative": true
+   },
+   "provenance": {
+    "source": "this atlas",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "track_changes_demo",
+   "showInRelated": false,
+   "area": "track-changes",
+   "order": 3,
+   "type": "interactive-3d",
+   "status": "available",
+   "title": "Track Changes: simple 3D demonstration",
+   "summary": "A small low-poly model you can turn and view by season. It is a demonstration, not a survey.",
+   "location": {
+    "poiId": "tracks",
+    "confidence": "illustrative",
+    "note": "The pin is illustrative, not surveyed."
+   },
+   "links": [
+    {
+     "label": "Open the 3D demonstration",
+     "url": "experiences/view.html?id=tracks",
+     "kind": "local"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Made for",
+     "name": "North Woods Atlas, DWELL Lab research preview"
+    }
+   ],
+   "rights": {
+    "status": "atlas-original",
+    "notes": "Procedural shapes made for the atlas."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "Works without a camera. Falls back to text if 3D is not supported."
+   },
+   "provenance": {
+    "source": "this atlas",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "wo_series",
+   "area": "write-out",
+   "order": 1,
+   "type": "event",
+   "status": "available",
+   "title": "Write Out, an annual practice since 2017",
+   "summary": "Since 2017, the Department of Public and Professional Writing has worked with campus and community partners to host an annual celebration in October. These events let students, faculty, staff and community members write together, publicly and powerfully. Recent events join the National Writing Project and the National Park Service.",
+   "date": {
+    "display": "Every October since 2017",
+    "start": null,
+    "end": null
+   },
+   "location": {
+    "poiId": "coastal-institute",
+    "confidence": "approximate: the event pages place the welcome tent on Flagg Road across from the Coastal Institute",
+    "note": "The activities take place in the North Woods and the URI Medicinal Gardens. The pin marks the welcome tent area only."
+   },
+   "links": [
+    {
+     "label": "DWELL Lab news: Write Out 2026",
+     "url": "https://web.uri.edu/dwell/write-out-2026/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Co-organizers (as listed on the event pages)",
+     "name": "Stephanie West-Puckett and Madison Jones"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Summary written for the atlas from the official pages."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The North Woods is not ADA/wheelchair accessible. Self-guided, accessible activities are offered at the URI Medicinal Gardens."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/write-out-2026/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "wo_2024_poetry",
+   "area": "write-out",
+   "order": 2,
+   "type": "event",
+   "status": "available",
+   "title": "Write Out: Poetry for the Planet",
+   "summary": "Two days in the North Woods and the URI Medicinal Gardens. Participants wrote field notes at stations, such as the outdoor classroom and two vernal pools, then wrote nature poems that could cross languages. Plant and animal names were given in English, Latin, Spanish and Indigenous Algonquian languages.",
+   "date": {
+    "display": "October 16 and 17, 8:00 am to 5:00 pm (rain date October 18). Year not printed on the page.",
+    "start": null,
+    "end": null,
+    "note": "The year is not printed on the page."
+   },
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "Several stations in the North Woods. No single point."
+   },
+   "links": [
+    {
+     "label": "Read the DWELL Lab event page",
+     "url": "https://web.uri.edu/dwell/write-out-poetry-for-the-planet/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Co-organizers (as listed on the event page)",
+     "name": "Stephanie West-Puckett and Madison Jones"
+    },
+    {
+     "role": "Partners",
+     "name": "National Writing Project and National Park Service"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Summary written for the atlas from the official page."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The North Woods is not wheelchair accessible. The Medicinal Gardens are."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/write-out-poetry-for-the-planet/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "wo_2024_reflection",
+   "area": "write-out",
+   "order": 3,
+   "type": "external-story",
+   "status": "available",
+   "title": "Reflecting on NWP Write Out",
+   "summary": "A news story by Paige Monopoli (October 22, 2024) about the eighth annual National Day of Writing event at URI. It says Stephanie West-Puckett and Madison Jones combined their expertise and the North Woods Project into a two-day event. DWELL Lab reposted it from the CAS news page.",
+   "date": {
+    "display": "October 22, 2024",
+    "start": "2024-10-22",
+    "end": null
+   },
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "A news story. No map point."
+   },
+   "links": [
+    {
+     "label": "Read it on the DWELL Lab site",
+     "url": "https://web.uri.edu/dwell/reflecting-on-nwp-write-out/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Author",
+     "name": "Paige Monopoli"
+    },
+    {
+     "role": "Reposted by",
+     "name": "DWELL Lab, from the CAS news page"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Only a short summary is shown. The full story stays on the official page."
+   },
+   "accessibility": {
+    "textAlternative": true
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/reflecting-on-nwp-write-out/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "wo_2025",
+   "area": "write-out",
+   "order": 4,
+   "type": "event",
+   "status": "available",
+   "title": "Write Out 2025: Awaken the Senses",
+   "summary": "Guided events at the edge of the North Woods and self-guided activities in the URI Medicinal Gardens. Choices included hiking the Blue Trail while listening to an audio recording of the Narragansett story \"How Birds Got Their Song\" and writing about place, making graphite rubbings at the vernal pool, and using Merlin and iNaturalist to identify forest sounds. Writing could be submitted to the North Woods Field Guide.",
+   "date": {
+    "display": "October 16 and 17, 2025, 8:00 am to 5:00 pm (rain dates October 20 and 21)",
+    "start": "2025-10-16",
+    "end": "2025-10-17"
+   },
+   "location": {
+    "poiId": "coastal-institute",
+    "confidence": "approximate: the event page places the welcome tent on Flagg Road across from the Coastal Institute",
+    "note": "The pin marks the welcome tent area only."
+   },
+   "links": [
+    {
+     "label": "Read the DWELL Lab event page",
+     "url": "https://web.uri.edu/dwell/write-out-2025/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Co-organizers (as listed on the event page)",
+     "name": "Stephanie West-Puckett and Madison Jones"
+    },
+    {
+     "role": "Partners",
+     "name": "National Writing Project and National Park Service"
+    },
+    {
+     "role": "Field notes video",
+     "name": "AnnaFaith Jorgensen (as credited on the event page)"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Summary written for the atlas from the official page."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The North Woods is not ADA/wheelchair accessible. Self-guided, accessible activities are offered at the URI Medicinal Gardens."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/write-out-2025/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "wo_2026",
+   "area": "write-out",
+   "order": 5,
+   "type": "event",
+   "status": "available",
+   "title": "Write Out 2026: Write Where We Stand",
+   "summary": "Participants were invited to make a pocket field guide, a folded paper booklet to fill with writing and drawings, at stations in the North Woods. The pocket guide design came from Ellie Lin, a RISD illustration student and DWELL Lab summer research fellow. DWELL Lab also added an audio tour to the accessible Medicinal Garden visit. Pocket guides could be offered for the next edition of the North Woods Field Guide.",
+   "date": {
+    "display": "October 7 and 8, 2026, 8:00 am to 5:00 pm (rain dates October 12 and 13)",
+    "start": "2026-10-07",
+    "end": "2026-10-08"
+   },
+   "location": {
+    "poiId": "coastal-institute",
+    "confidence": "approximate: the event page places the welcome tent on Flagg Road across from the Coastal Institute",
+    "note": "The pin marks the welcome tent area only."
+   },
+   "links": [
+    {
+     "label": "Read the DWELL Lab event page",
+     "url": "https://web.uri.edu/dwell/write-out-2026/",
+     "kind": "official"
+    },
+    {
+     "label": "Medicinal Garden audio tour",
+     "url": "https://web.uri.edu/dwell/medicinal-garden-audio-tour/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Co-organizers (as listed on the event page)",
+     "name": "Stephanie West-Puckett and Madison Jones"
+    },
+    {
+     "role": "Pocket field guide",
+     "name": "Ellie Lin (as credited on the event page)"
+    },
+    {
+     "role": "Partners",
+     "name": "National Writing Project and National Park Service"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Summary written for the atlas from the official page."
+   },
+   "accessibility": {
+    "textAlternative": true,
+    "note": "The North Woods is not ADA/wheelchair accessible. Self-guided, accessible activities and an audio tour are offered at the URI Medicinal Gardens."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/write-out-2026/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "nwfg_call",
+   "area": "field-guide",
+   "order": 1,
+   "type": "external-story",
+   "status": "available",
+   "title": "Call for submissions: North Woods Field Guide",
+   "summary": "DWELL Lab is making the guide with ecoRI. It asks for creative, scientific and artistic work organized around a species or habitat. The guide is modeled on the Cascadia Field Guide and is planned in print and digital forms.",
+   "location": {
+    "poiId": "field-guide",
+    "confidence": "none (planned entry, not mapped)",
+    "note": "No map location."
+   },
+   "links": [
+    {
+     "label": "Read the call on the DWELL Lab site",
+     "url": "https://web.uri.edu/dwell/call-for-submissions-north-woods-field-guide/",
+     "kind": "official"
+    },
+    {
+     "label": "Submission form (Submittable)",
+     "url": "https://dwell-lab.submittable.com/submit/338604/north-woods-field-guide",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Partners",
+     "name": "DWELL Lab and ecoRI"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Summary written for the atlas."
+   },
+   "accessibility": {
+    "textAlternative": true
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/call-for-submissions-north-woods-field-guide/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "nwfg_news",
+   "area": "field-guide",
+   "order": 2,
+   "type": "external-story",
+   "status": "available",
+   "title": "North Woods Field Guide coming soon",
+   "summary": "A URI Arts and Sciences news story (dated July 21; the page does not print the year). It says the first edition is led by Stephanie West-Puckett with Madison Jones, brings scientific, creative and journalistic writing together, and is anticipated that fall as a physical book and an e-book. It names the Rita Allen Civic Science Media Grant and Bonnie Phillips of ecoRI News as the journalism collaborator. It describes the project as \"deep mapping\", which puts different ways of knowing a place side by side. It says Write Out is where the idea of publishing student work began.",
+   "location": {
+    "poiId": "field-guide",
+    "confidence": "none (planned entry, not mapped)",
+    "note": "No map location."
+   },
+   "links": [
+    {
+     "label": "Read the story on the URI Arts and Sciences site",
+     "url": "https://web.uri.edu/artsci/news/north-woods-field-guide-coming-soon/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Published by",
+     "name": "URI College of Arts and Sciences"
+    },
+    {
+     "role": "Project",
+     "name": "DWELL Lab"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Summary written for the atlas. The full story stays on the official page."
+   },
+   "accessibility": {
+    "textAlternative": true
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/artsci/news/north-woods-field-guide-coming-soon/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "nwfg_lin",
+   "area": "field-guide",
+   "order": 3,
+   "type": "external-story",
+   "status": "available",
+   "title": "Ellie Lin presents research on the North Woods Field Guide",
+   "summary": "Describes Lin's summer fellowship, part of the Writing Wild: North Woods People's Field Guide grant funded by the Rita Allen Civic Science Media Foundation. It says the guide was expected in digital and physical open-access formats. The Write Out 2026 page says a larger guide with multiple entries was to be available later in October. Whether it has been released is not confirmed here.",
+   "location": {
+    "poiId": "field-guide",
+    "confidence": "none (planned entry, not mapped)",
+    "note": "No map location."
+   },
+   "links": [
+    {
+     "label": "Read it on the DWELL Lab site",
+     "url": "https://web.uri.edu/dwell/lin-presents-research/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Fellow",
+     "name": "Ellie Lin (as credited on the page)"
+    },
+    {
+     "role": "Grant",
+     "name": "Rita Allen Civic Science Media Foundation (Writing Wild: North Woods People's Field Guide)"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": "Summary written for the atlas."
+   },
+   "accessibility": {
+    "textAlternative": true
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/lin-presents-research/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "nwfg_published",
+   "area": "field-guide",
+   "order": 4,
+   "type": "resource",
+   "status": "forthcoming",
+   "title": "The published field guide",
+   "summary": "The guide itself is not linked here yet.",
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No map location."
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "not yet cleared",
+    "notes": ""
+   },
+   "accessibility": {},
+   "provenance": {
+    "source": "to be added",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "btar_tour_map",
+   "area": "blue-trail-ar",
+   "order": 1,
+   "type": "resource",
+   "status": "available",
+   "title": "The AR walking tour map",
+   "summary": "The DWELL Lab map of the tour's points of interest along the Blue Trail, as linked from the North Woods Project page. The atlas uses the same map as the source of the Blue Trail and POIs 1 to 5.",
+   "location": {
+    "poiId": "poi1",
+    "confidence": "DWELL Lab map",
+    "note": "The tour begins at POI 1, Tour introduction."
+   },
+   "links": [
+    {
+     "label": "Open the Google My Maps tour map",
+     "url": "https://www.google.com/maps/d/viewer?mid=1s2Uyz02mCzgDz7_YwgDhVVL9M5LXVfw",
+     "kind": "external"
+    },
+    {
+     "label": "POI 1 on the DWELL Lab site",
+     "url": "https://web.uri.edu/dwell/projects/north-woods/poi1/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Presented by",
+     "name": "DWELL Lab, University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": ""
+   },
+   "accessibility": {},
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/projects/north-woods/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "btar_trailhead_sign",
+   "area": "blue-trail-ar",
+   "order": 2,
+   "type": "ar",
+   "status": "unavailable",
+   "title": "Augmented trailhead sign (Adobe Aero)",
+   "summary": "A 3D model of the North Woods trailhead sign with a Blue Trail map, made for the Adobe Aero app. The DWELL Lab pages describe it, but the Adobe link did not open when checked on December 21, 2026, so it is not offered here as working.",
+   "provider": "Adobe Aero",
+   "location": {
+    "poiId": "poi1",
+    "confidence": "DWELL Lab map",
+    "note": "The sign is at the tour introduction."
+   },
+   "links": [
+    {
+     "label": "How DWELL Lab describes it",
+     "url": "https://web.uri.edu/dwell/nwp-augmented-trailhead-sign/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Presented by",
+     "name": "DWELL Lab, University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": ""
+   },
+   "accessibility": {
+    "note": "Needs a phone and the app."
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/nwp-augmented-trailhead-sign/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "btar_trail_info",
+   "area": "blue-trail-ar",
+   "order": 3,
+   "type": "resource",
+   "status": "available",
+   "title": "Official North Woods trail information",
+   "summary": "The URI North Woods website's trail maps and visiting information. Use it for real trails. The atlas is not for navigation.",
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "A website."
+   },
+   "links": [
+    {
+     "label": "URI North Woods trail maps",
+     "url": "https://web.uri.edu/north-woods/visit/trail-maps/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Published by",
+     "name": "University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": ""
+   },
+   "accessibility": {},
+   "provenance": {
+    "source": "https://web.uri.edu/north-woods/visit/trail-maps/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "btar_openar",
+   "area": "blue-trail-ar",
+   "order": 4,
+   "type": "ar",
+   "status": "planned",
+   "title": "Blue Trail AR on OpenAR",
+   "summary": "A future version made with OpenAR is planned. It has no date and no address yet.",
+   "experienceId": null,
+   "location": {
+    "poiId": "poi1",
+    "confidence": "DWELL Lab map",
+    "note": ""
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "not yet cleared",
+    "notes": ""
+   },
+   "accessibility": {},
+   "provenance": {
+    "source": "to be added",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "footage_drone",
+   "area": "field-footage",
+   "order": 1,
+   "type": "drone-video",
+   "status": "forthcoming",
+   "title": "Drone and field research footage",
+   "summary": "Short excerpts will be added when they are ready.",
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No place is associated yet. Sensitive locations will not be pinned."
+   },
+   "media": {
+    "kind": "video",
+    "src": null,
+    "mime": null,
+    "poster": null,
+    "durationSeconds": null,
+    "variants": [],
+    "captionsSrc": null,
+    "transcriptSrc": null
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "not yet cleared",
+    "notes": ""
+   },
+   "accessibility": {
+    "captions": "pending",
+    "transcript": "pending"
+   },
+   "provenance": {
+    "source": "DWELL Lab project information",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "about_nwp",
+   "area": "about-the-project",
+   "order": 1,
+   "type": "external-story",
+   "status": "available",
+   "title": "North Woods Project (DWELL Lab)",
+   "summary": "The project page: aims, phases, collaborators, funding and news.",
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "A website."
+   },
+   "links": [
+    {
+     "label": "Open the DWELL Lab project page",
+     "url": "https://web.uri.edu/dwell/projects/north-woods/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Project",
+     "name": "DWELL Lab, University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": ""
+   },
+   "accessibility": {
+    "textAlternative": true
+   },
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/projects/north-woods/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "about_kairos",
+   "area": "about-the-project",
+   "order": 2,
+   "type": "resource",
+   "status": "available",
+   "title": "Kairos article on the North Woods Project",
+   "summary": "Jones et al., \"North Woods Project: Mobilizing Digital Field Methods and Art-Based Research for Science Communication and Environmental Advocacy,\" Kairos 30(1), 2025.",
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "A publication."
+   },
+   "links": [
+    {
+     "label": "Read it in Kairos",
+     "url": "https://kairos.technorhetoric.net/30.1/topoi/jones-et-al/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Authors",
+     "name": "Jones et al. (see the article)"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": ""
+   },
+   "accessibility": {},
+   "provenance": {
+    "source": "https://web.uri.edu/dwell/projects/north-woods/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "about_nw_site",
+   "area": "about-the-project",
+   "order": 3,
+   "type": "resource",
+   "status": "available",
+   "title": "URI North Woods website",
+   "summary": "The official site for the forest: visiting, ecology and teaching. It is the place for real-world visiting information.",
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "A website."
+   },
+   "links": [
+    {
+     "label": "Open the URI North Woods website",
+     "url": "https://web.uri.edu/north-woods/",
+     "kind": "official"
+    }
+   ],
+   "credits": [
+    {
+     "role": "Published by",
+     "name": "University of Rhode Island"
+    }
+   ],
+   "rights": {
+    "status": "link-only",
+    "notes": ""
+   },
+   "accessibility": {},
+   "provenance": {
+    "source": "https://web.uri.edu/north-woods/",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "sound_nw",
+   "area": "north-woods-sound",
+   "order": 1,
+   "type": "audio",
+   "status": "forthcoming",
+   "title": "The North Woods Sound",
+   "summary": "The recording is not available yet. This page will offer a player, a description and credits when it is.",
+   "description": null,
+   "recordedOn": null,
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No place is associated yet."
+   },
+   "media": {
+    "kind": "audio",
+    "src": null,
+    "mime": null,
+    "durationSeconds": null,
+    "captionsSrc": null,
+    "transcriptSrc": null,
+    "poster": null
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "not yet cleared",
+    "notes": ""
+   },
+   "accessibility": {
+    "transcript": "pending (optional for a soundscape; a written description is needed)"
+   },
+   "provenance": {
+    "source": "DWELL Lab project information",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "voices_forthcoming",
+   "area": "voices",
+   "order": 1,
+   "type": "interview",
+   "status": "forthcoming",
+   "title": "Interviews recorded in June 2022",
+   "summary": "Details, transcripts and excerpts will be added when they are ready.",
+   "participants": [
+    {
+     "name": "Participants will be named when they have agreed",
+     "role": null
+    }
+   ],
+   "recordedOn": {
+    "display": "June 2022",
+    "start": null
+   },
+   "topics": null,
+   "quotations": null,
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No place is associated yet."
+   },
+   "media": {
+    "kind": null,
+    "src": null,
+    "poster": null,
+    "durationSeconds": null,
+    "captionsSrc": null,
+    "transcriptSrc": null
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "not yet cleared",
+    "notes": ""
+   },
+   "accessibility": {},
+   "provenance": {
+    "source": "DWELL Lab project information",
+    "verifiedOn": "2026-12-21"
+   }
+  }
+ ]
+}

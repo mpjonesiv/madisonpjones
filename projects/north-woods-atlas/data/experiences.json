@@ -1,0 +1,539 @@
+[
+ {
+  "id": "coastal-institute",
+  "title": "Coastal Institute · Meeting point",
+  "category": "Wayfinding",
+  "color": "#e5d4a3",
+  "lon": -71.52605363262859,
+  "lat": 41.489933341033144,
+  "description": "Meet outside the Coastal Institute, home of URI’s Department of Natural Resources Science (1 Greenhouse Road). The Blue Trail entrance is on the forest side of Flagg Road. Campus massing is schematic; follow posted campus crossing and access information.",
+  "status": "Wayfinding · approximate campus placement",
+  "url": "https://web.uri.edu/nrs/contact/",
+  "symbol": "⌂",
+  "sources": [
+   {
+    "title": "URI NRS contact and address",
+    "url": "https://web.uri.edu/nrs/contact/"
+   },
+   {
+    "title": "Official campus maps",
+    "url": "https://web.uri.edu/visit/maps-and-directions/"
+   }
+  ],
+  "published": true,
+  "wayfinding": true
+ },
+ {
+  "id": "pool",
+  "title": "Vernal pool 1 · Green loop",
+  "category": "Ecology",
+  "color": "#78d6d0",
+  "lon": -71.5247994715076,
+  "lat": 41.4913082557648,
+  "description": "Explore the seasonal wetland at the end of the Vernal Pool Path near Flagg Road. The location agrees with the public ArcGIS point and the DWELL green loop; the basin shape and seasonal water levels are illustrative.",
+  "status": "Demo · public GIS point corroborated by DWELL green loop",
+  "url": "experiences/view.html?id=pool",
+  "symbol": "≈",
+  "sources": [
+   {
+    "title": "Documented North Woods vernal pools and species",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   },
+   {
+    "title": "Field teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "Public Vernal Pools GIS layer",
+    "url": "https://services5.arcgis.com/ilvOamkQCWQM5KB8/ArcGIS/rest/services/Historical_Features_in_URI_North_Woods_WFL1/FeatureServer/3"
+   },
+   {
+    "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
+    "url": "https://storymaps.arcgis.com/stories/73313aef077e46e482861912d2b5fe34"
+   }
+  ]
+ },
+ {
+  "id": "pool2",
+  "title": "Vernal pool 2 · Driftway 1",
+  "category": "Ecology",
+  "color": "#78d6d0",
+  "lon": null,
+  "lat": null,
+  "description": "A second vernal pool is reported along Driftway 1. Its position has not been mapped.",
+  "status": "Planned · not mapped",
+  "url": "experiences/research-poi.html?id=pool2",
+  "symbol": "≈",
+  "sources": [
+   {
+    "title": "Documented North Woods vernal pools and species",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   },
+   {
+    "title": "Field teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "Public Vernal Pools GIS layer",
+    "url": "https://services5.arcgis.com/ilvOamkQCWQM5KB8/ArcGIS/rest/services/Historical_Features_in_URI_North_Woods_WFL1/FeatureServer/3"
+   },
+   {
+    "title": "Digitizing the Past — Driftway 1 and historical masonry",
+    "url": "https://storymaps.arcgis.com/stories/bd21220c8c7c428283d3ce92166dfdfb"
+   }
+  ],
+  "planned": true
+ },
+ {
+  "id": "bobcat",
+  "title": "Bobcat field notes",
+  "category": "Wildlife",
+  "color": "#f5bd73",
+  "lon": -71.5251,
+  "lat": 41.4951,
+  "description": "Meet a stylized bobcat and explore its forest habitat. This is not a sighting, den, or survey location.",
+  "status": "Demo · illustrative location",
+  "url": "experiences/view.html?id=bobcat",
+  "symbol": "✦",
+  "sources": [
+   {
+    "title": "URI statewide bobcat research",
+    "url": "https://www.uri.edu/news/2026/03/high-interest-in-uris-statewide-bobcat-project/"
+   }
+  ]
+ },
+ {
+  "id": "tracks",
+  "title": "Track Changes",
+  "category": "Environmental history",
+  "color": "#77b9eb",
+  "lon": -71.5219,
+  "lat": 41.4943,
+  "description": "Explore how tire tracks and human disturbance can create small wetland habitats.",
+  "status": "Demo · illustrative location",
+  "url": "experiences/view.html?id=tracks",
+  "symbol": "≋",
+  "sources": []
+ },
+ {
+  "id": "walls",
+  "title": "Stone walls · Reading disturbance",
+  "category": "Environmental history",
+  "color": "#e4cfa6",
+  "lon": -71.5250941772235,
+  "lat": 41.4908282557181,
+  "description": "Explore the stone walls as evidence of earlier land use and as structures that shape forest ecology. Turn on the mapped wall layer to see patterns beneath the canopy.",
+  "status": "Demo · mapped wall junction near Blue Trail",
+  "url": "experiences/view.html?id=walls",
+  "symbol": "▦",
+  "sources": [
+   {
+    "title": "Public Stone_Walls GIS layer (digitized from aerial imagery and 2022 shaded-relief LiDAR)",
+    "url": "https://services5.arcgis.com/ilvOamkQCWQM5KB8/ArcGIS/rest/services/Historical_Features_in_URI_North_Woods_WFL1/FeatureServer/6"
+   },
+   {
+    "title": "Digitizing the Past — historical features and masonry",
+    "url": "https://storymaps.arcgis.com/stories/bd21220c8c7c428283d3ce92166dfdfb"
+   },
+   {
+    "title": "URI North Woods trail maps and stone walls",
+    "url": "https://web.uri.edu/north-woods/visit/trail-maps/"
+   },
+   {
+    "title": "DWELL North Woods Project — original stone wall model",
+    "url": "https://web.uri.edu/dwell/projects/north-woods/"
+   },
+   {
+    "title": "Rhetoric in Rhode Island — North Woods field experience and stewardship",
+    "url": "https://storymaps.arcgis.com/stories/c3e9890a1dfa440da889cf12858e9bad"
+   },
+   {
+    "title": "Invasive Species Overview of the North Woods — NRS 445 class study",
+    "url": "https://storymaps.arcgis.com/stories/c49a5d38e55241c0b5ac90bd0a7a7943"
+   }
+  ]
+ },
+ {
+  "id": "chronolog",
+  "title": "Chronolog",
+  "category": "Citizen science",
+  "color": "#b3d98d",
+  "lon": -71.5236,
+  "lat": 41.4928,
+  "description": "Compare illustrative seasonal views and discover the principle of repeat photography.",
+  "status": "Demo · illustrative location",
+  "url": "experiences/view.html?id=chronolog",
+  "symbol": "◉",
+  "sources": [
+   {
+    "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
+    "url": "https://storymaps.arcgis.com/stories/73313aef077e46e482861912d2b5fe34"
+   }
+  ]
+ },
+ {
+  "id": "poi1",
+  "title": "Tour introduction · Flagg Rd",
+  "category": "Tour",
+  "color": "#e8cf9b",
+  "lon": -71.5252389,
+  "lat": 41.4904681,
+  "description": "Begin at the North Woods entrance on the north side of Flagg Road, near the mapped start of the Blue Trail and across from the campus margin. Begin the existing North Woods walking tour on Flagg Road.",
+  "status": "Published · location from DWELL map",
+  "url": "https://web.uri.edu/dwell/projects/north-woods/poi1/",
+  "symbol": "⌂",
+  "published": true,
+  "sources": []
+ },
+ {
+  "id": "poi2",
+  "title": "Story Walk · Introduction",
+  "category": "Narragansett Story Walk",
+  "color": "#e8cf9b",
+  "lon": -71.525135,
+  "lat": 41.490697,
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
+  "status": "Published · location from DWELL map",
+  "url": "https://web.uri.edu/dwell/projects/north-woods/poi2/",
+  "symbol": "♪",
+  "published": true,
+  "sources": []
+ },
+ {
+  "id": "poi3",
+  "title": "Story Walk · Part 1",
+  "category": "Narragansett Story Walk",
+  "color": "#e8cf9b",
+  "lon": -71.525606,
+  "lat": 41.493105,
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
+  "status": "Published · location from DWELL map",
+  "url": "https://web.uri.edu/dwell/projects/north-woods/poi3/",
+  "symbol": "♪",
+  "published": true,
+  "sources": []
+ },
+ {
+  "id": "poi4",
+  "title": "Story Walk · Part 2",
+  "category": "Narragansett Story Walk",
+  "color": "#e8cf9b",
+  "lon": -71.5298011,
+  "lat": 41.4948383,
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
+  "status": "Published · location from DWELL map",
+  "url": "https://web.uri.edu/dwell/projects/north-woods/poi4/",
+  "symbol": "♪",
+  "published": true,
+  "sources": []
+ },
+ {
+  "id": "poi5",
+  "title": "Story Walk · Part 3",
+  "category": "Narragansett Story Walk",
+  "color": "#e8cf9b",
+  "lon": -71.53027,
+  "lat": 41.49299,
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
+  "status": "Published · location from DWELL map",
+  "url": "https://web.uri.edu/dwell/projects/north-woods/poi5/",
+  "symbol": "♪",
+  "published": true,
+  "sources": []
+ },
+ {
+  "id": "west-ecologies",
+  "title": "Unintended Ecologies",
+  "category": "Environmental history",
+  "color": "#e6a77b",
+  "lon": -71.53527,
+  "lat": 41.49666,
+  "description": "Explore the western North Woods: a former dump, Superfund remediation, solar redevelopment, water management. Planned interpretive story; EPA site-reference point, not an access point.",
+  "status": "Planned · EPA site-reference coordinates",
+  "planned": true,
+  "url": "experiences/west-ecologies.html",
+  "symbol": "◈",
+  "sources": [
+   {
+    "title": "EPA site profile",
+    "url": "https://cumulis.epa.gov/supercpad/cursites/csitinfo.cfm?id=0101322"
+   },
+   {
+    "title": "EPA redevelopment profile",
+    "url": "https://semspub.epa.gov/work/HQ/100002109.pdf"
+   },
+   {
+    "title": "EPA reuse summary",
+    "url": "https://www.epa.gov/superfund-redevelopment/superfund-sites-reuse-rhode-island"
+   },
+   {
+    "title": "EPA site coordinate inventory (p. 122)",
+    "url": "https://semspub.epa.gov/work/11/100000030.pdf#page=122"
+   },
+   {
+    "title": "URI North Woods human history",
+    "url": "https://web.uri.edu/north-woods/about/history/"
+   },
+   {
+    "title": "EPA third five-year review (pond context)",
+    "url": "https://semspub.epa.gov/work/01/647953.pdf"
+   },
+   {
+    "title": "Rhetoric in Rhode Island — North Woods field experience and stewardship",
+    "url": "https://storymaps.arcgis.com/stories/c3e9890a1dfa440da889cf12858e9bad"
+   },
+   {
+    "title": "Invasive Species Overview of the North Woods — NRS 445 class study",
+    "url": "https://storymaps.arcgis.com/stories/c49a5d38e55241c0b5ac90bd0a7a7943"
+   }
+  ],
+  "storyStops": [
+   {
+    "title": "West Kingston Town Dump / URI Disposal Area",
+    "status": "Documented site · area reference",
+    "description": "18-acre Superfund site; historical dumping, groundwater concerns, and remediation. EPA added it to the NPL in 1992."
+   },
+   {
+    "title": "Solar array",
+    "status": "Documented redevelopment · approximate",
+    "description": "Solar facilities opened in 2018 on the remediated site and adjacent land. Examine competing sustainability priorities."
+   }
+  ]
+ },
+ {
+  "id": "field-notes",
+  "title": "Field notes",
+  "category": "Field practice",
+  "symbol": "✎",
+  "color": "#e8cf9b",
+  "lon": null,
+  "lat": null,
+  "description": "Learn how field researchers and writers attend to a place: observe carefully, sketch, record uncertainty and return to the same spot. The 2022 citizen-science StoryMap compares clinical vegetation survey notes with more expressive observations and stewardship practices.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=field-notes",
+  "sources": [
+   {
+    "title": "North Woods teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "North Woods ecology",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   },
+   {
+    "title": "Write Out 2026 pocket field guide",
+    "url": "https://web.uri.edu/dwell/write-out-2026/"
+   },
+   {
+    "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
+    "url": "https://storymaps.arcgis.com/stories/73313aef077e46e482861912d2b5fe34"
+   },
+   {
+    "title": "Rhetoric in Rhode Island — North Woods field experience and stewardship",
+    "url": "https://storymaps.arcgis.com/stories/c3e9890a1dfa440da889cf12858e9bad"
+   }
+  ]
+ },
+ {
+  "id": "field-guide",
+  "title": "North Woods Field Guide",
+  "category": "Field practice",
+  "symbol": "▤",
+  "color": "#e8cf9b",
+  "lon": null,
+  "lat": null,
+  "description": "Discover a multimedia field guide that brings scientific observation, writing, art and cultural knowledge together around species and habitats.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=field-guide",
+  "sources": [
+   {
+    "title": "DWELL Field Guide project and ecoRI partnership",
+    "url": "https://web.uri.edu/dwell/call-for-submissions-north-woods-field-guide/"
+   },
+   {
+    "title": "Field Guide submission description",
+    "url": "https://dwell-lab.submittable.com/submit/338604/north-woods-field-guide"
+   },
+   {
+    "title": "Write Out 2026",
+    "url": "https://web.uri.edu/dwell/write-out-2026/"
+   },
+   {
+    "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
+    "url": "https://storymaps.arcgis.com/stories/73313aef077e46e482861912d2b5fe34"
+   }
+  ]
+ },
+ {
+  "id": "soil-pits",
+  "title": "Beneath the forest · Soil pits",
+  "category": "Soils",
+  "symbol": "▥",
+  "color": "#cfa682",
+  "lon": null,
+  "lat": null,
+  "description": "Read a soil profile: horizons, textures, roots, drainage clues and the evidence of past land use.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=soil-pits",
+  "sources": [
+   {
+    "title": "North Woods teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "North Woods ecology",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   },
+   {
+    "title": "2020 land-management plan — Marissa Weinstein",
+    "url": "https://digitalcommons.uri.edu/srhonorsprog/827/"
+   },
+   {
+    "title": "Rhetoric in Rhode Island — North Woods field experience and stewardship",
+    "url": "https://storymaps.arcgis.com/stories/c3e9890a1dfa440da889cf12858e9bad"
+   }
+  ]
+ },
+ {
+  "id": "forest-community",
+  "title": "The Century Forest",
+  "category": "Plants",
+  "symbol": "♣",
+  "color": "#b3d98d",
+  "lon": null,
+  "lat": null,
+  "description": "Explore forest age, succession and the trees of North Woods, including oaks and hickories. URI describes a Century Forest identified by a 2008 student survey.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=forest-community",
+  "sources": [
+   {
+    "title": "North Woods teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "North Woods ecology",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   },
+   {
+    "title": "2020 land-management plan",
+    "url": "https://digitalcommons.uri.edu/srhonorsprog/827/"
+   },
+   {
+    "title": "Rhetoric in Rhode Island — North Woods field experience and stewardship",
+    "url": "https://storymaps.arcgis.com/stories/c3e9890a1dfa440da889cf12858e9bad"
+   },
+   {
+    "title": "Invasive Species Overview of the North Woods — NRS 445 class study",
+    "url": "https://storymaps.arcgis.com/stories/c49a5d38e55241c0b5ac90bd0a7a7943"
+   }
+  ]
+ },
+ {
+  "id": "invasive-plants",
+  "title": "Plants on the move",
+  "category": "Plants",
+  "symbol": "❋",
+  "color": "#b3d98d",
+  "lon": null,
+  "lat": null,
+  "description": "Explore how disturbances and plant invasions interact. A student research project (NRS 445 class study) reported higher invasive cover in more disturbed plots, particularly in the western woods.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=invasive-plants",
+  "sources": [
+   {
+    "title": "North Woods teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "North Woods ecology",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   },
+   {
+    "title": "Invasive Species Overview of the North Woods — NRS 445 class study",
+    "url": "https://storymaps.arcgis.com/stories/c49a5d38e55241c0b5ac90bd0a7a7943"
+   }
+  ]
+ },
+ {
+  "id": "wildlife-methods",
+  "title": "How we study wildlife",
+  "category": "Wildlife",
+  "symbol": "◎",
+  "color": "#f5bd73",
+  "lon": null,
+  "lat": null,
+  "description": "Discover camera traps, field signs and sampling: how researchers know which animals are present without disturbing them.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=wildlife-methods",
+  "sources": [
+   {
+    "title": "North Woods teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "North Woods ecology",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   },
+   {
+    "title": "URI statewide bobcat research",
+    "url": "https://www.uri.edu/news/2026/03/high-interest-in-uris-statewide-bobcat-project/"
+   },
+   {
+    "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
+    "url": "https://storymaps.arcgis.com/stories/73313aef077e46e482861912d2b5fe34"
+   }
+  ]
+ },
+ {
+  "id": "forest-birds",
+  "title": "Listening to the forest",
+  "category": "Wildlife",
+  "symbol": "♪",
+  "color": "#f5bd73",
+  "lon": null,
+  "lat": null,
+  "description": "Learn to distinguish bird observations, song, seasonal activity and broader wildlife health questions.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=forest-birds",
+  "sources": [
+   {
+    "title": "North Woods teaching and research",
+    "url": "https://web.uri.edu/north-woods/academics/research-teaching/"
+   },
+   {
+    "title": "North Woods ecology",
+    "url": "https://web.uri.edu/north-woods/about/ecology/"
+   }
+  ]
+ },
+ {
+  "id": "forest-health",
+  "title": "Forest health · Ash and chestnut",
+  "category": "Plants",
+  "color": "#b3d98d",
+  "lon": null,
+  "lat": null,
+  "description": "Compare the fate of ash and American chestnut through repeated observations of individual trees. The 2022 citizen-science StoryMap documents ash monitoring and a chestnut observation near an old stump. Explore how monitoring records evidence of decline, survival and possible recovery.",
+  "status": "Planned · not mapped",
+  "planned": true,
+  "url": "experiences/research-poi.html?id=forest-health",
+  "symbol": "♣",
+  "sources": [
+   {
+    "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
+    "url": "https://storymaps.arcgis.com/stories/73313aef077e46e482861912d2b5fe34"
+   },
+   {
+    "title": "Invasive Species Overview of the North Woods — NRS 445 class study",
+    "url": "https://storymaps.arcgis.com/stories/c49a5d38e55241c0b5ac90bd0a7a7943"
+   }
+  ]
+ }
+]

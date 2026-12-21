@@ -1,0 +1,43 @@
+/* AR experience section inside the atlas detail panel (#detail) and the ground encounter panel (#encounter).
+   Both panels are light paper surfaces, so colours are set together (background + text) here. */
+.detail:has(.arexp-wrap){max-height:max(260px,calc(100% - 235px));overflow:auto;overscroll-behavior:contain}
+.arexp-wrap{margin-top:14px;padding-top:12px;border-top:1px solid #9db3a1;color:#1a382b;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#encounter .arexp-wrap{font-size:13px}
+.arexp-sub{margin:0 0 8px;font:italic 17px/1.3 Georgia,serif;color:#2a4a3a}
+.arexp-sum{margin:0 0 10px}
+.arexp-preview{margin:0 0 10px}
+.arexp-preview img{display:block;width:100%;height:auto;border-radius:6px}
+.arexp-preview .arexp-slot{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border:1px dashed #6f8c75;border-radius:6px;background:#dfe7d7;color:#3b5a48;font-size:12px;text-align:center;padding:8px}
+.arexp-preview figcaption{font-size:12px;color:#44604f;margin-top:4px}
+.arexp details{margin:8px 0}
+.arexp summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center;list-style:none}
+.arexp summary::-webkit-details-marker{display:none}
+.arexp summary::before{content:"\25B8";display:inline-block;width:1.1em;transition:transform .15s}
+.arexp details[open]>summary::before{transform:rotate(90deg)}
+@media(prefers-reduced-motion:reduce){.arexp summary::before{transition:none}}
+.arexp summary:focus-visible,.arexp a:focus-visible,.arexp button:focus-visible{outline:3px solid #b8741a;outline-offset:2px}
+.arexp dl{margin:6px 0}
+.arexp dt{font-weight:700;margin-top:6px}
+.arexp dt.now::after{content:" (selected season)";font-weight:400;color:#44604f}
+.arexp dd{margin:0}
+.arexp-note{margin:6px 0;font-size:12px;color:#3b5a48}
+.arexp-actions{margin:12px 0}
+.arexp-status{margin:0 0 6px;font-weight:700}
+.arexp-launch{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:12px;border:0;border-radius:5px;background:#284a3a;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button.arexp-launch:disabled{background:#c9d3c4;color:#33473b;cursor:not-allowed;border:1px dashed #6f8c75}
+.arexp-alt h3{margin:10px 0 4px;font-size:14px}
+.arexp-alt ul{margin:0;padding-left:18px}
+.arexp-alt li{margin:2px 0}
+.arexp-alt a,.arexp details a{display:inline-block;padding:3px 0;color:#1a382b}
+.arexp details p{margin:6px 0}
+.arexp-alt li span{display:block;font-size:12px;color:#3b5a48}
+.related{margin-top:14px;padding-top:12px;border-top:1px solid #9db3a1;color:#1a382b;font:14px/1.45 system-ui,sans-serif}
+.related h3{margin:0 0 6px;font-size:14px}
+.related ul{margin:0;padding:0;list-style:none}
+.related li{margin:4px 0}
+.related a{display:inline-block;padding:3px 0;color:#1a382b;font-weight:600}
+.related .st{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3b5a48;color:#1a382b;vertical-align:middle}
+.related .st.on{background:#d3e99a;border-color:#6c8f6e}
+.related .st.soon{border-color:#8a5a12;color:#6b4408}
+.related .st.later,.related .st.off{border-style:dashed}
+#encounter .related{font-size:13px}
