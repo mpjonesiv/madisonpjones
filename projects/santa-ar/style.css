@@ -29,6 +29,15 @@ html.ar-mode, body.ar-mode { overflow: hidden; }
 /* Milestone 2: prompt line and reset button. */
 #hud .btns { display: flex; gap: 8px; }
 #btn-reset { min-height: 44px; background: rgba(0,0,0,.65); }
-#prompt { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 10; margin: 0;
+#prompt { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10; margin: 0;
           padding: 12px 18px; border-radius: 14px; background: rgba(0,0,0,.7); font-size: 1.15rem;
           text-align: center; max-width: 90vw; }
+
+/* Milestone 4: finished start screen, sound button, credit. */
+.lead { margin: 0; font-size: 1.1rem; max-width: 22em; }
+.credit { position: absolute; bottom: calc(10px + env(safe-area-inset-bottom)); margin: 0; font-size: .75rem; opacity: .6; }
+#btn-sound { min-height: 44px; min-width: 44px; background: rgba(0,0,0,.65); font-size: 1.2rem; padding: 8px 12px; }
+#btn-sound[aria-pressed="false"] { opacity: .6; }
+#hud { padding-top: calc(10px + env(safe-area-inset-top)); }
+button:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+button:disabled { opacity: .5; }

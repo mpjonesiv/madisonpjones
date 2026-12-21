@@ -1,5 +1,7 @@
 /*
- * OpenAR Santa - Milestones 1-2: tracking + present collection.
+ * Help Santa Save Christmas! - a DWELL Lab OpenAR prototype (v1.0.0).
+ * Marker AR (AR.js) + 3D (A-Frame). Collect 6 presents, then 4 reindeer,
+ * then the sleigh flies. No timers, no scores, no way to lose.
  *
  * What this file does, in plain words:
  *   1. Shows a start screen with two buttons.
@@ -25,6 +27,11 @@
   var MARKER_WIDTH_M = parseFloat(params.get('marker')) || 0.05778; // printed black square
   var MODEL_SCALE_REAL = parseFloat(params.get('size')) || 0.125;   // 1 model meter -> real meters
   var DEBUG = params.get('debug') === '1';
+  // Bump this (and the ?v= numbers in index.html) whenever files change,
+  // so phones fetch the new version instead of an old cached copy.
+  var VERSION = '1.0.0';
+  // People who ask their device for less motion get a slower, calmer flight.
+  var REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // AR.js measures space in "marker widths": 1 unit = the marker's width.
   // So to make a model meter look MODEL_SCALE_REAL meters wide in real life:
@@ -70,16 +77,22 @@
     return h + '</a-entity>';
   }
 
-  var LIGHTS = '<a-entity light="type: ambient; intensity: 0.9"></a-entity>' +
-               '<a-entity light="type: directional; intensity: 0.8" position="1 3 2"></a-entity>';
+  // Soft, bright, even lighting (close to the original Scenery look):
+  // a sky/ground "hemisphere" fill plus one gentle sun from the front-right.
+  var LIGHTS = '<a-entity light="type: hemisphere; color: #ffffff; groundColor: #b8d4ee; intensity: 0.7"></a-entity>' +
+               '<a-entity light="type: directional; color: #fff6e8; intensity: 0.75" position="1 3 2"></a-entity>';
+  // colorManagement shows the models' colors as their files define them (sRGB);
+  // antialias smooths jagged edges where the phone supports it.
+  var RENDERER = 'colorManagement: true; antialias: true; precision: highp';
 
   // ---- AR mode ----------------------------------------------------------
   // AR.js is loaded only when AR starts (see index.html for why).
   function startAR() {
+    sound.unlock(); // must happen inside the tap
     if (window.ARjsLoaded) { buildAR(); return; }
     btnAR.disabled = true;
     var s = document.createElement('script');
-    s.src = 'lib/aframe-ar-3.4.5.js';
+    s.src = 'lib/aframe-ar-3.4.5.js?v=' + VERSION;
     s.onload = function () { window.ARjsLoaded = true; btnAR.disabled = false; buildAR(); };
     s.onerror = function () { btnAR.disabled = false; onCameraError(); };
     document.head.appendChild(s);
@@ -95,7 +108,7 @@
     // AR.js requests the camera as soon as this scene is created,
     // which happens right after the user tapped the button.
     elStage.innerHTML =
-      '<a-scene embedded vr-mode-ui="enabled: false" renderer="alpha: true; antialias: true"' +
+      '<a-scene embedded vr-mode-ui="enabled: false" renderer="alpha: true; ' + RENDERER + '"' +
       ' arjs="trackingMethod: best; sourceType: webcam; patternRatio: 0.5; debugUIEnabled: false;' +
       ' cameraParametersUrl: lib/camera_para.dat; detectionMode: mono; maxDetectionRate: 60">' +
         LIGHTS +
@@ -108,10 +121,10 @@
     var marker = document.getElementById('marker');
     // Tracking status only. We never hide or reset content ourselves:
     // AR.js hides the marker group when lost and shows it again when found.
-    marker.addEventListener('markerFound', function () { setStatus('Marker found', 'found'); });
-    marker.addEventListener('markerLost', function () { setStatus('Marker lost - point the camera at the marker', 'lost'); });
+    marker.addEventListener('markerFound', function () { setStatus('I see the Santa card!', 'found'); });
+    marker.addEventListener('markerLost', function () { setStatus('Point the camera at the Santa card', 'lost'); });
     window.addEventListener('camera-error', onCameraError);
-    setStatus('Point the camera at the marker');
+    setStatus('Point the camera at the Santa card');
     initGame(marker);
   }
 
@@ -124,17 +137,18 @@
     var note = document.createElement('p');
     note.className = 'small';
     note.id = 'cam-note';
-    note.textContent = 'The camera could not start. Allow camera access in your browser settings, or use Preview.';
+    note.textContent = 'The camera could not start. Allow camera access in your browser settings, or tap "Play on the screen".';
     elStart.insertBefore(note, elStart.children[1]);
   }
 
   // ---- Preview mode (no camera) -----------------------------------------
   function startPreview() {
+    sound.unlock(); // must happen inside the tap
     mode = 'preview';
     showStage();
-    setStatus('Preview: drag to turn, pinch or scroll to zoom');
+    setStatus('Drag to look around');
     elStage.innerHTML =
-      '<a-scene embedded vr-mode-ui="enabled: false" background="color: #9fc5e8">' +
+      '<a-scene embedded vr-mode-ui="enabled: false" renderer="' + RENDERER + '" background="color: #9fc5e8">' +
         LIGHTS +
         contentHTML(PREVIEW_ROOT_SCALE) +
         '<a-entity id="rig" orbit-camera><a-entity camera="near: 0.05; far: 50"></a-entity></a-entity>' +
@@ -146,16 +160,104 @@
   // shapes, so the back faces are never needed, and drawing both sides of
   // overlapping tree tiers can flicker (depth "z-fighting") on phone GPUs.
   // This draws front faces only.
+  //
+  // White details (sign letters, Santa's fur trim, snow on the trees) sit right
+  // on top of other surfaces. When two surfaces share almost the same depth,
+  // the GPU cannot tell which is in front and flickers white specks.
+  // "polygonOffset" nudges the white details a hair toward the camera.
   AFRAME.registerComponent('front-sided', {
     init: function () {
       this.el.addEventListener('model-loaded', function (e) {
         e.detail.model.traverse(function (o) {
           if (!o.isMesh) return;
-          [].concat(o.material).forEach(function (m) { m.side = THREE.FrontSide; m.needsUpdate = true; });
+          [].concat(o.material).forEach(function (m) {
+            m.side = THREE.FrontSide;
+            var c = m.color;
+            if (c && c.r > 0.85 && c.g > 0.85 && c.b > 0.85) {
+              m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -2;
+            }
+            m.needsUpdate = true;
+          });
         });
       });
     }
   });
+
+  // ======================================================================
+  // SOUND
+  // Uses the Web Audio API. Phones only allow sound after a tap, so unlock()
+  // is called from the "Play" buttons. Each sound is downloaded once.
+  //   play(name)    play a short sound (at most 2 copies of the same sound)
+  //   voice(name)   Santa speaking: never two voices at once
+  //   loop(name)    background music, until stopAll()
+  //   stopAll()     silence everything (used by Play again / Exit)
+  // Volumes keep the voice and finale music louder than the little chimes.
+  // ======================================================================
+  var sound = (function () {
+    var FILES = {}, VOL = { intro: 1.0, santaTap: 1.0, gift: 0.5, lastGift: 0.75, reindeer: 0.55, takeoff: 0.8, finaleLoop: 0.6 };
+    var ctx = null, master = null, buffers = {}, playing = [], voiceSrc = null, on = true;
+
+    function unlock() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+        master = ctx.createGain(); master.connect(ctx.destination);
+        master.gain.value = on ? 1 : 0;
+        // A silent blip inside the tap is what unlocks iOS Safari.
+        var b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(master); s.start(0);
+        Object.keys(CFG.audio).forEach(function (k) { FILES[k] = 'audio/' + CFG.audio[k] + '?v=' + VERSION; load(k); });
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    function load(k) {
+      fetch(FILES[k]).then(function (r) { return r.arrayBuffer(); })
+        .then(function (a) { return new Promise(function (ok, bad) { ctx.decodeAudioData(a, ok, bad); }); })
+        .then(function (buf) { buffers[k] = buf; })
+        .catch(function () { /* a missing sound never stops the game */ });
+    }
+    function start(k, looped) {
+      if (!ctx || !buffers[k]) return null;
+      if (ctx.state === 'suspended') ctx.resume();
+      var src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = buffers[k]; src.loop = !!looped;
+      g.gain.value = VOL[k] || 0.7;
+      src.connect(g); g.connect(master);
+      var rec = { k: k, src: src };
+      playing.push(rec);
+      src.onended = function () { playing = playing.filter(function (p) { return p !== rec; }); };
+      src.start(0);
+      return src;
+    }
+    function play(k) {
+      if (playing.filter(function (p) { return p.k === k; }).length >= 2) return; // no pile-ups
+      start(k);
+    }
+    function voice(k) {
+      if (voiceSrc) { try { voiceSrc.stop(); } catch (e) {} }
+      voiceSrc = start(k);
+    }
+    function loop(k) {
+      if (playing.some(function (p) { return p.k === k; })) return; // already playing
+      start(k, true);
+    }
+    function stopAll() {
+      playing.slice().forEach(function (p) { try { p.src.stop(); } catch (e) {} });
+      playing = []; voiceSrc = null;
+    }
+    function toggle() {
+      on = !on;
+      if (master) master.gain.value = on ? 1 : 0;
+      return on;
+    }
+    // Wait until a sound has downloaded (used so the intro is not skipped).
+    function whenReady(k, fn) {
+      var tries = 0;
+      (function check() { if (buffers[k]) fn(); else if (ctx && ++tries < 40) setTimeout(check, 150); })();
+    }
+    return { unlock: unlock, play: play, voice: voice, loop: loop, stopAll: stopAll, toggle: toggle, whenReady: whenReady };
+  })();
+  var introPlayed = false; // the intro plays once per visit, not after "Play again"
 
   // Tiny orbit control: drag = rotate, wheel / two-finger pinch = zoom.
   // Written by hand (no extra library) so it is easy to read.
@@ -206,10 +308,10 @@
   });
 
   // ======================================================================
-  // GAME LOGIC (Milestone 2): collect six presents.
+  // GAME LOGIC, part 1: collect six presents.
   //
   // States:  stage 1 = collecting presents,  stage 2 = all six collected
-  // (Milestone 3 will add the reindeer from stage 2).
+  // (part 2 below adds the reindeer and the flight).
   // Each present is "waiting" -> "moving" -> "done". It changes to "moving"
   // the instant it is tapped, so a second tap on it can never count twice.
   // ======================================================================
@@ -237,16 +339,26 @@
                   action: function () { collectDeer(d.id); } });
     });
     addTarget({ id: 'reset', radius: 0.16, lift: 0.05, eligible: function () { return true; }, action: resetGame });
-    // Santa: his laugh arrives in Milestone 4. Registered now so taps on him are
-    // already caught (and can never fall through to something else).
-    addTarget({ id: 'santa', radius: 0.22, lift: 0.15, eligible: function () { return game.stage < 3; }, action: function () {} });
-    sayPrompt('Loading...');
+    // Tapping Santa: his real "Ho ho ho!" (never changes the game).
+    addTarget({ id: 'santa', radius: 0.22, lift: 0.15, eligible: function () { return game.stage < 3; },
+                action: function () { sound.voice('santaTap'); } });
+    sayPrompt('Getting the North Pole ready...');
 
     // Show the scene only when every model has arrived, so it appears all at once.
     var root = document.getElementById('root');
     var pending = [].slice.call(root.querySelectorAll('[gltf-model]'));
     var left = pending.length;
-    function oneDone() { if (--left === 0) { root.setAttribute('visible', 'true'); sayPrompt(promptFor()); } }
+    function oneDone() {
+      if (--left !== 0) return;
+      root.setAttribute('visible', 'true');
+      sayPrompt(promptFor());
+      // Santa's spoken welcome, once per visit, when everything is ready.
+      var myGen = gen;
+      if (!introPlayed) sound.whenReady('intro', function () {
+        if (introPlayed || myGen !== gen) return;
+        introPlayed = true; sound.voice('intro');
+      });
+    }
     pending.forEach(function (el) {
       var done = false;
       function fin() { if (!done) { done = true; oneDone(); } }
@@ -270,13 +382,19 @@
     if (scene.canvas) bind(); else scene.addEventListener('render-target-loaded', bind);
   }
 
-  function endGame() { gen++; anims = []; targets = []; game = null; sayPrompt(''); }
+  function endGame() { gen++; anims = []; targets = []; game = null; sound.stopAll(); sayPrompt(''); }
 
   function promptFor() {
     if (!game) return '';
-    if (game.stage === 1) return 'Tap a present to put it in the sleigh. ' + game.collected + ' of 6';
-    if (game.stage === 2) return 'All presents are in! Now tap the reindeer. ' + game.deerCollected + ' of 4';
-    return 'You saved Christmas! Hooray!';
+    if (game.stage === 1) {
+      if (game.collected === 0) return 'Tap a present to put it in the sleigh!';
+      return 'Yay! ' + game.collected + ' of 6 presents. Find another one!';
+    }
+    if (game.stage === 2) {
+      if (game.deerCollected === 0) return 'All the presents are in! Now tap the reindeer!';
+      return 'Good job! ' + game.deerCollected + ' of 4 reindeer.';
+    }
+    return 'You saved Christmas! Hooray! \uD83C\uDF84';
   }
 
   // ======================================================================
@@ -354,6 +472,8 @@
     if (!g || g.state !== 'waiting') return;       // already collected or flying
     g.state = 'moving';                            // mark FIRST, then animate
     var slot = game.collected++;                   // light slots fill in collection order
+    // Sound right away: the last present gets the bigger "all done" cue instead.
+    sound.play(game.collected === CFG.gifts.length ? 'lastGift' : 'gift');
     sayPrompt(promptFor());
     var el = document.getElementById(id), a = g.cfg.start, b = g.cfg.destination, myGen = gen;
     // Light the next counter light now.
@@ -375,7 +495,7 @@
   }
 
   // ======================================================================
-  // MILESTONE 3: reindeer and takeoff
+  // GAME LOGIC, part 2: reindeer and takeoff
   //   stage 2: reindeer appear; each tapped one walks to its harness spot.
   //   stage 3: once the 4th is in place, the loose pieces are swapped for one
   //            ready-made model (flying_team_static.glb) in a single step,
@@ -395,6 +515,7 @@
     if (!d || d.state !== 'waiting' || game.stage !== 2) return; // not tappable
     d.state = 'moving';                          // reserve it first, then animate
     game.deerCollected++;
+    sound.play('reindeer');                      // sleigh bells right away
     sayPrompt(promptFor());
     var el = document.getElementById(id), a = d.cfg.start, b = d.cfg.destination, myGen = gen;
     animate(650, function (p) { // eased hop to the harness position
@@ -420,6 +541,9 @@
     show('flight', true);
     show('victory', true);
     sayPrompt(promptFor());
+    // Takeoff whoosh now, Jingle Bells looping for the whole flight.
+    sound.play('takeoff');
+    sound.loop('finaleLoop');
     // Preview only: pull the camera back so the whole flight stays in view.
     var rig = document.getElementById('rig');
     if (rig && rig.components['orbit-camera']) { var oc = rig.components['orbit-camera']; oc.dist = Math.max(oc.dist, 3.4); oc.apply(); }
@@ -436,9 +560,10 @@
       var t = (performance.now() - t0) / 1000;
       var up = Math.min(1, t / F.takeoffSeconds);
       var e = up * up * (3 - 2 * up);                       // smooth start and finish
-      var th = TWO_PI * t / F.orbitSeconds;                 // angle around the circle
+      var orbit = REDUCED_MOTION ? F.orbitSeconds * 2 : F.orbitSeconds; // calmer if asked
+      var th = TWO_PI * t / orbit;                          // angle around the circle
       var ox = pivot[0] + F.radius * Math.sin(th), oz = F.radius * Math.cos(th);
-      var bob = F.bob * Math.sin(TWO_PI * t / 4) * e;
+      var bob = (REDUCED_MOTION ? 0 : F.bob) * Math.sin(TWO_PI * t / 4) * e;
       flight.position.set(pivot[0] + (ox - pivot[0]) * e, F.height * e + bob, pivot[2] + (oz - pivot[2]) * e);
       var heading = Math.atan2(Math.cos(th), -Math.sin(th)); // direction of travel; model faces +Z
       flight.rotation.y = turn(0, heading, e);
@@ -474,6 +599,7 @@
   function resetGame() {
     if (!game) return;
     gen++; anims = [];                              // old animations can no longer finish
+    sound.stopAll();                                // also stops the finale music
     game.sparks.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); });
     game.sparks = [];
     game.stage = 1; game.collected = 0; game.landed = 0;
@@ -558,8 +684,15 @@
   btnPreview.addEventListener('click', startPreview);
   document.getElementById('btn-reset').addEventListener('click', resetGame);
   document.getElementById('btn-exit').addEventListener('click', exit);
+  var btnSound = document.getElementById('btn-sound');
+  btnSound.addEventListener('click', function () {
+    var on = sound.toggle();
+    btnSound.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnSound.setAttribute('aria-label', on ? 'Sound is on. Tap to turn sound off' : 'Sound is off. Tap to turn sound on');
+    btnSound.innerHTML = on ? '&#128266;' : '&#128263;';
+  });
 
-  fetch('config/game_config.json').then(function (r) { return r.json(); }).then(function (c) {
+  fetch('config/game_config.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (c) {
     CFG = c;
     btnAR.disabled = false; btnPreview.disabled = false;
     // Testing shortcut: ?mode=preview opens the preview directly (never AR,
