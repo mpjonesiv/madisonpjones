@@ -10,9 +10,6 @@
   "status": "Wayfinding · approximate campus placement",
   "url": "https://web.uri.edu/nrs/contact/",
   "symbol": "⌂",
-  "production": "Campus orientation landmark; no AR experience required.",
-  "media": "Optional student welcome video and trail introduction.",
-  "nextSteps": "Confirm preferred exact meeting location and accessible approach on site.",
   "sources": [
    {
     "title": "URI NRS contact and address",
@@ -37,21 +34,6 @@
   "status": "Demo · public GIS point corroborated by DWELL green loop",
   "url": "experiences/view.html?id=pool",
   "symbol": "≈",
-  "production": "Mapped location corroborated; seasonal AR demo awaiting approved field models and video.",
-  "media": "Drone footage and scientist interviews in waders (user-reported available); seasonal pool models",
-  "nextSteps": "Confirm actual wetland boundaries and seasonal water levels; review and caption footage; validate seasonal ecology. Keep interpretation on established trails.",
-  "researchers": [
-   {
-    "name": "Nancy Karraker",
-    "connection": "Human impacts on amphibians, reptiles and their habitats; URI research professor based in New Mexico.",
-    "url": "https://web.uri.edu/nrs/meet/nancy-e-karraker/"
-   },
-   {
-    "name": "Mark Stolt",
-    "connection": "Soil morphology and wetland soils, including vernal-pool greenhouse gas research; check current availability.",
-    "url": "https://web.uri.edu/nrs/meet/mark-h-stolt/"
-   }
-  ],
   "sources": [
    {
     "title": "Documented North Woods vernal pools and species",
@@ -78,25 +60,10 @@
   "color": "#78d6d0",
   "lon": null,
   "lat": null,
-  "description": "Second true vernal pool reported along Driftway 1, approximately halfway along and slightly east. Several unlabeled GIS points exist; the correct one and basin boundary need confirmation before mapping.",
-  "status": "Planned · user-described location, pin pending",
+  "description": "A second vernal pool is reported along Driftway 1. Its position has not been mapped.",
+  "status": "Planned · not mapped",
   "url": "experiences/research-poi.html?id=pool2",
   "symbol": "≈",
-  "production": "Story and seasonal asset plan; location awaiting confirmation.",
-  "media": "Drone footage and scientist interviews in waders (user-reported available); seasonal pool models",
-  "nextSteps": "Match the user’s field knowledge and a dropped pin to the existing point layer; review seasonal scans and scientist interviews. Do not infer exact location from unlabeled points.",
-  "researchers": [
-   {
-    "name": "Nancy Karraker",
-    "connection": "Human impacts on amphibians, reptiles and their habitats; URI research professor based in New Mexico.",
-    "url": "https://web.uri.edu/nrs/meet/nancy-e-karraker/"
-   },
-   {
-    "name": "Mark Stolt",
-    "connection": "Soil morphology and wetland soils, including vernal-pool greenhouse gas research; check current availability.",
-    "url": "https://web.uri.edu/nrs/meet/mark-h-stolt/"
-   }
-  ],
   "sources": [
    {
     "title": "Documented North Woods vernal pools and species",
@@ -128,24 +95,10 @@
   "status": "Demo · illustrative location",
   "url": "experiences/view.html?id=bobcat",
   "symbol": "✦",
-  "production": "Demo created; model and science review pending",
-  "media": "Bobcat models; survey scientist interview or approved survey context",
-  "nextSteps": "Confirm public release permissions; no den, sighting, or survey-site coordinates. Explore camera-trap interpretation and citizen observations with the research team.",
-  "researchers": [
-   {
-    "name": "Kathleen Carroll",
-    "connection": "Applied quantitative ecology and statewide bobcat research; not evidence of a North Woods survey site.",
-    "url": "https://web.uri.edu/nrs/meet/kathleen-a-carroll/"
-   }
-  ],
   "sources": [
    {
     "title": "URI statewide bobcat research",
     "url": "https://www.uri.edu/news/2026/03/high-interest-in-uris-statewide-bobcat-project/"
-   },
-   {
-    "title": "Quest Lab faculty profile",
-    "url": "https://web.uri.edu/nrs/meet/kathleen-a-carroll/"
    }
   ]
  },
@@ -160,9 +113,7 @@
   "status": "Demo · illustrative location",
   "url": "experiences/view.html?id=tracks",
   "symbol": "≋",
-  "production": "Demo created; planned field story",
-  "media": "Drone footage or field images, Chronolog repeat photos, historical driftway material",
-  "nextSteps": "Confirm exact site, wetland dynamics, historical evidence, and photo-station coordinates."
+  "sources": []
  },
  {
   "id": "walls",
@@ -171,20 +122,10 @@
   "color": "#e4cfa6",
   "lon": -71.5250941772235,
   "lat": 41.4908282557181,
-  "description": "Explore the stone walls as evidence of earlier land use and as structures that shape forest ecology. Turn on the mapped wall layer to see patterns beneath the canopy. Jason Parent’s forest LiDAR surveys and leaf-on / leaf-off work (reported by DWELL) offer a way to compare vegetation, structural traces, and disturbances over time.",
+  "description": "Explore the stone walls as evidence of earlier land use and as structures that shape forest ecology. Turn on the mapped wall layer to see patterns beneath the canopy.",
   "status": "Demo · mapped wall junction near Blue Trail",
   "url": "experiences/view.html?id=walls",
   "symbol": "▦",
-  "production": "Demo model and public GIS wall layer integrated; field scans and science interpretation pending.",
-  "media": "Approved DWELL 3D wall models; LiDAR hillshade, leaf-on and leaf-off comparisons, interviews and historical sources.",
-  "nextSteps": "Coordinate with Jason Parent and disturbance ecology researchers; verify wall ecology findings and approved datasets; use public trails and avoid revealing sensitive archaeological details.",
-  "researchers": [
-   {
-    "name": "Jason Parent",
-    "connection": "Public faculty profile confirms high-resolution LiDAR and forest structure research; DWELL reports repeat leaf-on and leaf-off North Woods surveys. Seek his permission and data for comparison.",
-    "url": "https://web.uri.edu/nrs/meet/jason-parent/"
-   }
-  ],
   "sources": [
    {
     "title": "Public Stone_Walls GIS layer (digitized from aerial imagery and 2022 shaded-relief LiDAR)",
@@ -223,9 +164,6 @@
   "status": "Demo · illustrative location",
   "url": "experiences/view.html?id=chronolog",
   "symbol": "◉",
-  "production": "Demo created; real station integration pending",
-  "media": "Repeat photography; station URLs and locations",
-  "nextSteps": "Obtain confirmed station URLs and coordinates.",
   "sources": [
    {
     "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
@@ -245,9 +183,7 @@
   "url": "https://web.uri.edu/dwell/projects/north-woods/poi1/",
   "symbol": "⌂",
   "published": true,
-  "production": "Existing published content; linked in atlas",
-  "media": "Existing tour page",
-  "nextSteps": "Preserve source page and permissions; review remote access and links."
+  "sources": []
  },
  {
   "id": "poi2",
@@ -256,14 +192,12 @@
   "color": "#e8cf9b",
   "lon": -71.525135,
   "lat": 41.490697,
-  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari of the Narragansett Tribe and Tomaquag Museum.",
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
   "status": "Published · location from DWELL map",
   "url": "https://web.uri.edu/dwell/projects/north-woods/poi2/",
   "symbol": "♪",
   "published": true,
-  "production": "Existing published content; linked in atlas",
-  "media": "Existing audio/story page",
-  "nextSteps": "Preserve source page and permissions; review remote access and links."
+  "sources": []
  },
  {
   "id": "poi3",
@@ -272,14 +206,12 @@
   "color": "#e8cf9b",
   "lon": -71.525606,
   "lat": 41.493105,
-  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari of the Narragansett Tribe and Tomaquag Museum.",
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
   "status": "Published · location from DWELL map",
   "url": "https://web.uri.edu/dwell/projects/north-woods/poi3/",
   "symbol": "♪",
   "published": true,
-  "production": "Existing published content; linked in atlas",
-  "media": "Existing audio/story page",
-  "nextSteps": "Preserve source page and permissions; review remote access and links."
+  "sources": []
  },
  {
   "id": "poi4",
@@ -288,14 +220,12 @@
   "color": "#e8cf9b",
   "lon": -71.5298011,
   "lat": 41.4948383,
-  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari of the Narragansett Tribe and Tomaquag Museum.",
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
   "status": "Published · location from DWELL map",
   "url": "https://web.uri.edu/dwell/projects/north-woods/poi4/",
   "symbol": "♪",
   "published": true,
-  "production": "Existing published content; linked in atlas",
-  "media": "Existing audio/story page",
-  "nextSteps": "Preserve source page and permissions; review remote access and links."
+  "sources": []
  },
  {
   "id": "poi5",
@@ -304,14 +234,12 @@
   "color": "#e8cf9b",
   "lon": -71.53027,
   "lat": 41.49299,
-  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari of the Narragansett Tribe and Tomaquag Museum.",
+  "description": "Visit the existing DWELL Lab project page for this stop. The Story Walk is narrated by Lynsea Montanari (Narragansett), Indigenous Empowerment Coordinator at the Tomaquag Museum.",
   "status": "Published · location from DWELL map",
   "url": "https://web.uri.edu/dwell/projects/north-woods/poi5/",
   "symbol": "♪",
   "published": true,
-  "production": "Existing published content; linked in atlas",
-  "media": "Existing audio/story page",
-  "nextSteps": "Preserve source page and permissions; review remote access and links."
+  "sources": []
  },
  {
   "id": "west-ecologies",
@@ -320,14 +248,11 @@
   "color": "#e6a77b",
   "lon": -71.53527,
   "lat": 41.49666,
-  "description": "Explore the western North Woods: a former dump, Superfund remediation, solar redevelopment, water management, and a reported lost vernal pool. Planned interpretive story; EPA site-reference point, not an access point.",
+  "description": "Explore the western North Woods: a former dump, Superfund remediation, solar redevelopment, water management. Planned interpretive story; EPA site-reference point, not an access point.",
   "status": "Planned · EPA site-reference coordinates",
   "planned": true,
   "url": "experiences/west-ecologies.html",
   "symbol": "◈",
-  "production": "Story concept approved for the POI register; documentary footage to edit and wetland claims to verify. The atlas now depicts approximate satellite-reference solar arrays, water bodies and open ground; these are not surveyed features.",
-  "media": "Existing drone footage and interviews with scientists standing in pools in waders (user-reported; files not yet ingested). Historic aerial imagery, EPA records, approved maps; optional before/after 3D reconstruction.",
-  "nextSteps": "Review interview/drone footage; verify historical pool location, timeline and cause of loss with scientists and permitting records; confirm pond location/function and site access restrictions; edit a 2–3 minute captioned documentary.",
   "sources": [
    {
     "title": "EPA site profile",
@@ -366,43 +291,12 @@
    {
     "title": "West Kingston Town Dump / URI Disposal Area",
     "status": "Documented site · area reference",
-    "description": "18-acre Superfund site; historical dumping, groundwater concerns, and remediation. EPA added it to the NPL in 1992.",
-    "nextSteps": "Use EPA site timeline and verified historical aerial imagery."
+    "description": "18-acre Superfund site; historical dumping, groundwater concerns, and remediation. EPA added it to the NPL in 1992."
    },
    {
     "title": "Solar array",
-    "status": "Documented redevelopment · exact feature location pending",
-    "description": "Solar facilities opened in 2018 on the remediated site and adjacent land. Examine competing sustainability priorities.",
-    "nextSteps": "Map actual array footprints and locate archival aerials/permits."
-   },
-   {
-    "title": "Retaining pond",
-    "status": "User-reported · location and function to confirm",
-    "description": "Water management feature at the western bottom of the hill.",
-    "nextSteps": "Confirm location, official terminology, purpose, and access restrictions."
-   },
-   {
-    "title": "Lost vernal pool",
-    "status": "User-reported · location and causal account to verify",
-    "description": "Reported wetland disturbance associated with solar construction; juxtapose with Track Changes, where human disturbance created habitat.",
-    "nextSteps": "Locate former pool, confirm evidence of ecological loss and causal timeline, identify scientist interview and supporting records."
-   }
-  ],
-  "researchers": [
-   {
-    "name": "Brett Still",
-    "connection": "Advised the 2020 North Woods land-management plan, which proposed educational soil pits.",
-    "url": "https://web.uri.edu/nrs/meet/brett-still/"
-   },
-   {
-    "name": "Nancy Karraker",
-    "connection": "Human impacts on amphibians, reptiles and their habitats; URI research professor based in New Mexico.",
-    "url": "https://web.uri.edu/nrs/meet/nancy-e-karraker/"
-   },
-   {
-    "name": "Mark Stolt",
-    "connection": "Soil morphology and wetland soils, including vernal-pool greenhouse gas research; check current availability.",
-    "url": "https://web.uri.edu/nrs/meet/mark-h-stolt/"
+    "status": "Documented redevelopment · approximate",
+    "description": "Solar facilities opened in 2018 on the remediated site and adjacent land. Examine competing sustainability priorities."
    }
   ]
  },
@@ -415,19 +309,9 @@
   "lon": null,
   "lat": null,
   "description": "Learn how field researchers and writers attend to a place: observe carefully, sketch, record uncertainty and return to the same spot. The 2022 citizen-science StoryMap compares clinical vegetation survey notes with more expressive observations and stewardship practices.",
-  "status": "Planned · location to confirm (not mapped)",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=field-notes",
-  "production": "Proposed hands-on and remote activity; connects to documented field teaching.",
-  "media": "Student notebook examples, sketches, short recorded demonstrations, accessible digital notebook and repeat photo prompts.",
-  "nextSteps": "Choose public observation stop; ask permission for student work; distinguish observation from inference.",
-  "researchers": [
-   {
-    "name": "Madison Jones / DWELL Lab",
-    "connection": "North Woods Project and rhetorical field methods.",
-    "url": "https://web.uri.edu/dwell/projects/north-woods/"
-   }
-  ],
   "sources": [
    {
     "title": "North Woods teaching and research",
@@ -460,24 +344,9 @@
   "lon": null,
   "lat": null,
   "description": "Discover a multimedia field guide that brings scientific observation, writing, art and cultural knowledge together around species and habitats.",
-  "status": "Planned · location to confirm (not mapped)",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=field-guide",
-  "production": "Existing DWELL project with ecoRI; planned atlas companion, not a claim that entries have been published.",
-  "media": "Approved field guide entries, illustrations, poetry, audio, species models and links.",
-  "nextSteps": "Coordinate with guide lead; secure author, artist and cultural permissions; connect approved entries to habitat-level stops.",
-  "researchers": [
-   {
-    "name": "Stephanie West-Puckett / DWELL Lab",
-    "connection": "Leads the first edition of the North Woods Field Guide.",
-    "url": "https://web.uri.edu/artsci/news/north-woods-field-guide-coming-soon/"
-   },
-   {
-    "name": "Ellie Lin",
-    "connection": "DWELL affiliate whose field-guide research and illustration are documented.",
-    "url": "https://web.uri.edu/dwell/lin-presents-research/"
-   }
-  ],
   "sources": [
    {
     "title": "DWELL Field Guide project and ecoRI partnership",
@@ -506,29 +375,9 @@
   "lon": null,
   "lat": null,
   "description": "Read a soil profile: horizons, textures, roots, drainage clues and the evidence of past land use.",
-  "status": "Planned · location to confirm (not mapped)",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=soil-pits",
-  "production": "North Woods soil courses are documented; 2020 management plan proposed educational pits. Actual pit locations and profiles await confirmation.",
-  "media": "Photogrammetry or measured profile, labeled horizons, scientist interview and original AR cutaway.",
-  "nextSteps": "Confirm which pits are in use and safe public observation points; obtain profiles and instructor review; do not encourage excavation.",
-  "researchers": [
-   {
-    "name": "Brett Still",
-    "connection": "Advised the 2020 North Woods land-management plan, which proposed educational soil pits.",
-    "url": "https://web.uri.edu/nrs/meet/brett-still/"
-   },
-   {
-    "name": "Patrick Sorensen",
-    "connection": "Soil microbes, fungi, plant–microbe interactions and biogeochemistry; potential scientific collaborator, not a confirmed North Woods study.",
-    "url": "https://web.uri.edu/nrs/meet/patrick-o-sorensen/"
-   },
-   {
-    "name": "Mark Stolt",
-    "connection": "Soil morphology and wetland soils, including vernal-pool greenhouse gas research; check current availability.",
-    "url": "https://web.uri.edu/nrs/meet/mark-h-stolt/"
-   }
-  ],
   "sources": [
    {
     "title": "North Woods teaching and research",
@@ -557,19 +406,9 @@
   "lon": null,
   "lat": null,
   "description": "Explore forest age, succession and the trees of North Woods, including oaks and hickories. URI describes a Century Forest identified by a 2008 student survey.",
-  "status": "Planned · location to confirm (not mapped)",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=forest-community",
-  "production": "Documented local forest history; proposed AR tree identification and canopy layers.",
-  "media": "Leaf, bark and acorn models, field guide illustrations, historical maps and verified scans.",
-  "nextSteps": "Confirm public interpretive location, species identifications and survey context; avoid exact locations for sensitive species.",
-  "researchers": [
-   {
-    "name": "Jason Parent",
-    "connection": "Forest structure and health using LiDAR and aircraft remote sensing; possible collaboration.",
-    "url": "https://web.uri.edu/nrs/meet/jason-parent/"
-   }
-  ],
   "sources": [
    {
     "title": "North Woods teaching and research",
@@ -601,20 +440,10 @@
   "color": "#b3d98d",
   "lon": null,
   "lat": null,
-  "description": "Explore how disturbances and plant invasions interact. A student research project led by Laura Meyerson reported higher invasive cover in more disturbed plots, particularly in the western woods.",
-  "status": "Planned · location to confirm (not mapped)",
+  "description": "Explore how disturbances and plant invasions interact. A student research project (NRS 445 class study) reported higher invasive cover in more disturbed plots, particularly in the western woods.",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=invasive-plants",
-  "production": "Documented NRS 445 class survey: six north–south transects, reported 14 non-native invasive species and a positive association between disturbance and invasive cover. The class report is a historical baseline, not a current census or proof of causation.",
-  "media": "Original models of locally documented species such as Japanese knotweed, multiflora rose, Asian bittersweet and autumn olive; approved maps of historical disturbance and plant cover; interviews. Tree of heaven and spotted lanternfly can be regional emerging-invasion topics only until local records are confirmed.",
-  "nextSteps": "Confirm species list and sampling dates with the research team, review the class data and species identifications, and obtain permission before reusing figures or transect data. Select an accessible interpretive location.",
-  "researchers": [
-   {
-    "name": "Laura Meyerson",
-    "connection": "Plant invasions, restoration, plant interactions and Phragmites research; local species or study site not confirmed.",
-    "url": "https://web.uri.edu/nrs/meet/laura-a-meyerson/"
-   }
-  ],
   "sources": [
    {
     "title": "North Woods teaching and research",
@@ -628,18 +457,6 @@
     "title": "Invasive Species Overview of the North Woods — NRS 445 class study",
     "url": "https://storymaps.arcgis.com/stories/c49a5d38e55241c0b5ac90bd0a7a7943"
    }
-  ],
-  "storyStops": [
-   {
-    "title": "Invasive plants and disturbance",
-    "status": "Documented course research · historical baseline",
-    "description": "Compare past land disturbance with invasive plant cover; use actual class methods after review."
-   },
-   {
-    "title": "Tree of heaven and spotted lanternfly",
-    "status": "Proposed regional story · North Woods presence unverified",
-    "description": "Investigate host relationships, monitoring and prevention; verify local records."
-   }
   ]
  },
  {
@@ -651,24 +468,9 @@
   "lon": null,
   "lat": null,
   "description": "Discover camera traps, field signs and sampling: how researchers know which animals are present without disturbing them.",
-  "status": "Planned · location to confirm (not mapped)",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=wildlife-methods",
-  "production": "NRS 309 Wildlife Field Techniques is documented in the North Woods; statewide bobcat research provides a regional comparison.",
-  "media": "Approved camera-trap stills, equipment model, example data and audio interview.",
-  "nextSteps": "Select a public interpretive point rather than a real camera or den; obtain permissions and anonymize sensitive locations.",
-  "researchers": [
-   {
-    "name": "Kathleen Carroll",
-    "connection": "Applied quantitative ecology and statewide bobcat research; not evidence of a North Woods survey site.",
-    "url": "https://web.uri.edu/nrs/meet/kathleen-a-carroll/"
-   },
-   {
-    "name": "Nancy Karraker",
-    "connection": "Human impacts on amphibians, reptiles and their habitats; URI research professor based in New Mexico.",
-    "url": "https://web.uri.edu/nrs/meet/nancy-e-karraker/"
-   }
-  ],
   "sources": [
    {
     "title": "North Woods teaching and research",
@@ -697,19 +499,9 @@
   "lon": null,
   "lat": null,
   "description": "Learn to distinguish bird observations, song, seasonal activity and broader wildlife health questions.",
-  "status": "Planned · location to confirm (not mapped)",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=forest-birds",
-  "production": "Proposed sound-based stop; faculty research is relevant but local bird studies are not confirmed.",
-  "media": "Licensed or lab-recorded directional bird audio, identification illustrations, seasonal field notes.",
-  "nextSteps": "Confirm local species with records and field staff; avoid sensitive nest locations; consult faculty on wildlife health interpretation.",
-  "researchers": [
-   {
-    "name": "Johanna Harvey",
-    "connection": "Avian wildlife disease ecology, including vectors and emerging pathogens; North Woods research not confirmed.",
-    "url": "https://web.uri.edu/nrs/meet/johanna-harvey/"
-   }
-  ],
   "sources": [
    {
     "title": "North Woods teaching and research",
@@ -728,21 +520,11 @@
   "color": "#b3d98d",
   "lon": null,
   "lat": null,
-  "description": "Compare the fate of ash and American chestnut through repeated observations of individual trees. The 2022 citizen-science StoryMap documents Chris Floyd’s ash monitoring and a chestnut observation near an old stump. Explore how monitoring records evidence of decline, survival and possible recovery.",
-  "status": "Planned · documented observations, interpretive location pending",
+  "description": "Compare the fate of ash and American chestnut through repeated observations of individual trees. The 2022 citizen-science StoryMap documents ash monitoring and a chestnut observation near an old stump. Explore how monitoring records evidence of decline, survival and possible recovery.",
+  "status": "Planned · not mapped",
   "planned": true,
   "url": "experiences/research-poi.html?id=forest-health",
   "symbol": "♣",
-  "production": "Documented local field observations; future AR comparison of tree health, chestnut regrowth and recovery scenarios. No current individual-tree status is implied.",
-  "media": "Approved tree scans, bark and leaf models, annotated repeat observations, scientist interview, later comparative records.",
-  "nextSteps": "Ask Chris Floyd about the observations and current research, confirm species and tree conditions, obtain permissions, protect sensitive tree locations and distinguish observed recovery from hypothetical restoration.",
-  "researchers": [
-   {
-    "name": "Chris Floyd",
-    "connection": "Public StoryMap quotes iNaturalist observations of North Woods ash trees and American chestnut; contact to confirm follow-up and research scope.",
-    "url": "https://web.uri.edu/nrs/people/"
-   }
-  ],
   "sources": [
    {
     "title": "Citizen Science in the North Woods — field notes and iNaturalist (2022 snapshot)",
@@ -764,7 +546,8 @@
   "description": "Meet a cinnamon fern (Osmundastrum cinnamomeum), a fern of wet woods. This spot on the Blue Trail is illustrative. It is not a record of a plant growing here.",
   "status": "Demo · illustrative location",
   "symbol": "♣",
-  "url": "experiences/cinnamon_fern/index.html?mode=preview&poi=cinnamon-fern"
+  "url": "experiences/cinnamon_fern/index.html?mode=preview&poi=cinnamon-fern",
+  "sources": []
  },
  {
   "id": "bobcat-ar",
@@ -776,6 +559,7 @@
   "description": "Meet an adult bobcat (Lynx rufus), a shy, mostly solitary wild cat. Bobcats are seldom seen. This spot on the Blue Trail is illustrative. It is not a wildlife sighting, a den or a survey location.",
   "status": "Demo · illustrative location",
   "symbol": "♠",
-  "url": "experiences/bobcat_ar/index.html?mode=preview&poi=bobcat-ar"
+  "url": "experiences/bobcat_ar/index.html?mode=preview&poi=bobcat-ar",
+  "sources": []
  }
 ]

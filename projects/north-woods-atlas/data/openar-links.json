@@ -47,7 +47,7 @@
    "src": null,
    "alt": null,
    "caption": null,
-   "status": "pending: no preview image supplied yet"
+   "status": ""
   },
   "accessibility": {
    "textAlternative": true,
@@ -72,8 +72,7 @@
   "provenance": {
    "location": "The pin is illustrative, not surveyed. It is not one of the true vernal pools and is kept separate from Vernal pool 1 and the unlocated Vernal pool 2. The exact site and photo-station coordinates are still to be confirmed.",
    "history": "The link to a historic driftway and the West Kingston Town Dump area comes from the DWELL project's account of the site. It is not independently verified here. See the related Unintended Ecologies entry for the EPA documents about the disposal area.",
-   "models": "The seasonal models are stylized ecological composites inspired by two scans with different footprints. They are not surveyed terrain. Water and ice levels are illustrative, not measured.",
-   "review": "Ecology review and rights review are pending."
+   "models": "The seasonal models are stylized ecological composites inspired by two scans with different footprints. They are not surveyed terrain. Water and ice levels are illustrative, not measured."
   },
   "related": [
    {
@@ -83,104 +82,9 @@
   ],
   "sources": [],
   "license": {
-   "status": "not assigned",
-   "notes": "Rights to models, scans and media are pending owner review"
-  },
-  "rightsStatus": "pending asset and media review",
-  "reviewStatus": "AR entry point pending from the central coordination thread. Set launchBase in openar-config.json (or launchUrl here) and publication to preview or published to enable the launch control."
- },
- {
-  "schemaVersion": 1,
-  "experienceId": "vernal_pool_1",
-  "poiId": "pool",
-  "projectId": "north-woods",
-  "title": "Vernal pool 1: four-season pilot",
-  "subtitle": "Provisional record for the pilot in pilots/vernal-pool-openar",
-  "summary": "A stylized model of Vernal pool 1 in four seasons. Water levels, plants and weather are illustrative.",
-  "publication": "in-development",
-  "contentStatus": "demo",
-  "locationConfidence": "corroborated-point, basin illustrative",
-  "locationAssociation": "interpretive",
-  "launchPath": "pilots/vernal-pool-openar/index.html",
-  "launchUrl": null,
-  "returnUrl": "index.html",
-  "trackingModes": [
-   "remote-3d",
-   "marker"
-  ],
-  "seasonKeys": [
-   "Spring",
-   "Summer",
-   "Autumn",
-   "Winter"
-  ],
-  "preview": {
-   "src": null,
-   "alt": null,
-   "caption": null,
-   "status": "pending"
-  },
-  "accessibility": {
-   "textAlternative": true,
-   "worksWithoutCamera": true,
-   "captionsAvailable": false,
-   "summary": "The existing 3D demonstration works without a camera."
-  },
-  "alternatives": [
-   {
-    "type": "remote-3d",
-    "title": "View the simple 3D demonstration",
-    "url": "experiences/view.html?id=pool",
-    "description": "No camera needed."
-   }
-  ],
-  "provenance": {
-   "location": "The pin agrees with a public GIS point and the DWELL green loop. The basin shape and the seasonal water levels are illustrative.",
-   "models": "Original stylized geometry inspired by a site scan dated 12/5/2022. It is an interpretive reconstruction, not a survey. Water, plants and ice are illustrative.",
-   "review": "Ecology review and rights review are pending."
-  },
-  "assets": [
-   {
-    "id": "pool-spring",
-    "archive": "DWELL_North_Woods_Seasonal_Pool.zip",
-    "path": "DWELL_North_Woods_Seasonal_Pool/models_mobile/spring.glb",
-    "variant": "mobile",
-    "licenseStatus": "pending owner review"
-   },
-   {
-    "id": "pool-summer",
-    "archive": "DWELL_North_Woods_Seasonal_Pool.zip",
-    "path": "DWELL_North_Woods_Seasonal_Pool/models_mobile/summer.glb",
-    "variant": "mobile",
-    "licenseStatus": "pending owner review"
-   },
-   {
-    "id": "pool-autumn",
-    "archive": "DWELL_North_Woods_Seasonal_Pool.zip",
-    "path": "DWELL_North_Woods_Seasonal_Pool/models_mobile/autumn.glb",
-    "variant": "mobile",
-    "licenseStatus": "pending owner review"
-   },
-   {
-    "id": "pool-winter",
-    "archive": "DWELL_North_Woods_Seasonal_Pool.zip",
-    "path": "DWELL_North_Woods_Seasonal_Pool/models_mobile/winter.glb",
-    "variant": "mobile",
-    "licenseStatus": "pending owner review"
-   }
-  ],
-  "sources": [
-   {
-    "title": "URI North Woods ecology",
-    "url": "https://web.uri.edu/north-woods/about/ecology/"
-   }
-  ],
-  "license": {
-   "status": "not assigned",
-   "notes": "Pool pack rights pending owner review"
-  },
-  "rightsStatus": "pending asset and media review",
-  "reviewStatus": "Provisional record from the earlier pilot. The experience id is not yet confirmed by the central coordination thread. No real-device test."
+   "status": "not yet assigned",
+   "notes": ""
+  }
  },
  {
   "schemaVersion": 1,
@@ -307,7 +211,9 @@
     "basis": "Adult bobcat: shoulder height about 0.45-0.6 m, head and body 0.65-1.05 m plus a short tail. The GLB measures 0.60 m tall, 0.98 m long (nose to tail), 0.30 m wide, in metres, so it is used at scale 1."
    },
    "buttonLabel": "Place in your environment",
-   "note": "Markerless, world-tracked placement on the ground. WebXR on Android Chrome, Scene Viewer on Android, AR Quick Look on iOS. Falls back to the on-screen 3D view."
+   "note": "Markerless, world-tracked placement on the ground. WebXR on Android Chrome, Scene Viewer on Android, AR Quick Look on iOS. Falls back to the on-screen 3D view.",
+   "iosModel": "assets/bobcat_adult_alert.usdz",
+   "iosModelNote": "Built by scripts/make_bobcat_usdz.py: vertex colours baked into a texture, because Quick Look ignores vertex colours."
   }
  }
 ]
