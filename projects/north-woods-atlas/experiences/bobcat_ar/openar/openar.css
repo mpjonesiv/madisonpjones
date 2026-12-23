@@ -1,0 +1,59 @@
+/* OpenAR runtime styles (v0.1). Plain CSS, no build step.
+   Change --oa-accent (or set "ui": { "accentColor": "#..." } in experience.json) to recolour buttons. */
+:root { --oa-accent: #1f5fae; --oa-bg: #f6f8fb; --oa-text: #14202e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--oa-bg); color: var(--oa-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 18px; line-height: 1.45; }
+html.oa-ar, body.oa-ar { background: transparent !important; }   /* lets the camera video show through */
+body { overflow-x: hidden; }
+
+.oa-panel { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+.oa-panel h1 { font-size: 1.7rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+.oa-lead { font-size: 1.1rem; }
+.oa-small { font-size: 0.9rem; color: #3b4a5c; }
+.oa-credit { font-size: 0.8rem; color: #536173; margin: 0.4rem 0 0; }
+.oa-big { display: block; width: 100%; min-height: 56px; margin: 0.7rem 0; padding: 0.8rem 1rem; font-size: 1.15rem; font-weight: 600;
+  color: #fff; background: var(--oa-accent); border: 3px solid transparent; border-radius: 14px; cursor: pointer; }
+.oa-big.oa-alt { background: #fff; color: var(--oa-accent); border-color: var(--oa-accent); }
+.oa-big:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible, canvas:focus-visible { outline: 4px solid #ffbf00; outline-offset: 2px; }
+.oa-notice { background: #fff6d6; border: 2px solid #c79a00; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.95rem; color: #3d2f00; }
+.oa-error { background: #fde8e8; border: 2px solid #b42318; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.9rem; color: #5b0f08; }
+.oa-error ul { margin: 0.4rem 0 0 1.1rem; padding: 0; }
+
+#oa-stage { position: fixed; inset: 0; z-index: 0; }
+#oa-stage a-scene { width: 100%; height: 100%; }
+body.oa-ar video { object-fit: cover; }
+
+#oa-hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between;
+  padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+#oa-hud > * { pointer-events: none; }
+#oa-top, #oa-bottom { display: flex; flex-direction: column; min-height: 0; }
+/* Small screens: the message area and the panels scroll inside their own share of the screen, so the button bar can never be pushed off. */
+#oa-top { max-height: 34%; overflow-y: auto; flex: 0 1 auto; }
+#oa-bottom { max-height: 66%; flex: 0 1 auto; }
+#oa-bottom > .oa-btns { flex: none; }
+#oa-top > *, #oa-bottom > * { pointer-events: auto; }
+#oa-status { align-self: flex-start; margin: 0; padding: 0.35rem 0.8rem; font-size: 0.95rem; background: rgba(0, 0, 0, 0.72); color: #fff; border-radius: 999px; }
+#oa-status:empty { display: none; }
+#oa-status.found { background: rgba(14, 110, 52, 0.92); }
+#oa-status.lost { background: rgba(120, 70, 0, 0.92); }
+#oa-loading, #oa-message { align-self: center; margin: 0.4rem 0 0; max-width: 32rem; padding: 0.7rem 1rem; font-size: 1.15rem; font-weight: 600;
+  background: rgba(0, 0, 0, 0.8); color: #fff; border-radius: 14px; text-align: center; }
+#oa-loading[hidden], #oa-message[hidden], #oa-list[hidden], #oa-describe[hidden] { display: none; }
+#oa-describe, #oa-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; }
+#oa-describe { align-self: center; width: 100%; max-width: 36rem; box-sizing: border-box; padding: 8px 12px; background: rgba(0, 0, 0, 0.85); color: #fff; border-radius: 14px; font-size: 1rem; }
+#oa-describe ul { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; }
+.oa-dtitle { margin: 0.3rem 0; font-weight: 700; }
+.oa-close { position: sticky; top: 0; float: right; min-height: 44px; min-width: 44px; margin: 0 0 6px 8px; padding: 0.4rem 0.9rem; font-size: 1rem; font-weight: 700; border-radius: 10px; border: 2px solid #fff; background: #fff; color: #111; cursor: pointer; }
+.oa-close:focus-visible, .oa-btns button:focus-visible, .oa-listbtn:focus-visible { outline: 3px solid #ffbf00; outline-offset: 2px; }
+@media (max-height: 480px) { #oa-top { max-height: 30%; } #oa-message, #oa-loading { font-size: 1rem; padding: 0.4rem 0.8rem; } #oa-describe, #oa-list { margin-bottom: 4px; } .oa-btns button { min-height: 44px; padding: 0.3rem 0.8rem; } }
+.oa-floating { align-self: center; max-width: 32rem; margin: 0.4rem 0; }
+#oa-list { align-self: center; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 36rem; padding: 8px; background: rgba(0, 0, 0, 0.78); border-radius: 14px; color: #fff; }
+.oa-listbtn { min-height: 48px; padding: 0.5rem 1rem; font-size: 1rem; font-weight: 600; border-radius: 10px; border: 2px solid #fff; background: #fff; color: #111; cursor: pointer; }
+.oa-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.oa-btns button { min-height: 48px; min-width: 48px; padding: 0.5rem 1rem; font-size: 1rem; font-weight: 600; color: #fff; background: rgba(0, 0, 0, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 12px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 420px) { html, body { font-size: 17px; } }

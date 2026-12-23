@@ -85,5 +85,111 @@
    "status": "not yet assigned",
    "notes": ""
   }
+ },
+ {
+  "schemaVersion": 1,
+  "experienceId": "cinnamon_fern",
+  "poiId": "cinnamon-fern",
+  "projectId": "north-woods",
+  "title": "Cinnamon fern",
+  "subtitle": "A fern of wet woods, in 3D",
+  "summary": "A 3D model of a cinnamon fern (Osmundastrum cinnamomeum). Turn it on the screen, or place it on a table with your camera. The model is illustrative and the spot on the map is illustrative.",
+  "publication": "preview",
+  "contentStatus": "preview",
+  "locationConfidence": "illustrative",
+  "locationAssociation": "interpretive",
+  "launchPath": "cinnamon_fern/index.html",
+  "launchUrl": null,
+  "launchParams": {
+   "mode": "preview"
+  },
+  "returnUrl": "index.html?poi=cinnamon-fern",
+  "trackingModes": [
+   "remote-3d",
+   "marker"
+  ],
+  "preview": {
+   "src": "experiences/cinnamon_fern/preview/cinnamon_fern_summer.png",
+   "alt": "Rendered picture of a cinnamon fern in summer: a crown of long, arching green fronds.",
+   "caption": "Preview picture from the DWELL Lab 3D Production library (cinnamon fern, summer). A model, not a photograph.",
+   "status": ""
+  },
+  "accessibility": {
+   "textAlternative": true,
+   "worksWithoutCamera": true,
+   "captionsAvailable": false,
+   "summary": "The launch link opens the on-screen view, which never starts the camera. The OpenAR page has a Describe panel. Keyboard and screen reader behaviour of that page has not been checked by the Atlas."
+  },
+  "alternatives": [
+   {
+    "type": "text",
+    "title": "Read about the cinnamon fern on this page",
+    "url": "index.html?poi=cinnamon-fern",
+    "description": "The description and credits are in the panel above."
+   }
+  ],
+  "provenance": {
+   "location": "The pin is on the Blue Trail line of the DWELL Lab map and is illustrative. It is not a verified species observation.",
+   "models": "Model by DWELL Lab 3D Production (Nature Assets Volume 15, summer, mobile version). Illustrative, not surveyed or measured."
+  },
+  "license": {
+   "status": "not yet assigned",
+   "notes": ""
+  },
+  "sources": [],
+  "related": []
+ },
+ {
+  "schemaVersion": 1,
+  "experienceId": "bobcat_ar",
+  "poiId": "bobcat-ar",
+  "projectId": "north-woods",
+  "title": "Bobcat",
+  "subtitle": "A shy wild cat, in 3D",
+  "summary": "A 3D model of an adult bobcat (Lynx rufus). Turn it on the screen, or place it on a table with your camera. The model is illustrative and the spot on the map is illustrative. It is not a wildlife sighting.",
+  "publication": "preview",
+  "contentStatus": "preview",
+  "locationConfidence": "illustrative",
+  "locationAssociation": "interpretive",
+  "launchPath": "bobcat_ar/index.html",
+  "launchUrl": null,
+  "launchParams": {
+   "mode": "preview"
+  },
+  "returnUrl": "index.html?poi=bobcat-ar",
+  "trackingModes": [
+   "remote-3d",
+   "marker"
+  ],
+  "preview": {
+   "src": "experiences/bobcat_ar/preview/bobcat_adult_alert.png",
+   "alt": "Rendered picture of an adult bobcat standing alert: a mottled tan coat, tufted ears and a short tail.",
+   "caption": "Preview picture from the DWELL Lab 3D Production library (adult bobcat, alert). A model, not a photograph.",
+   "status": ""
+  },
+  "accessibility": {
+   "textAlternative": true,
+   "worksWithoutCamera": true,
+   "captionsAvailable": false,
+   "summary": "The launch link opens the on-screen view, which never starts the camera. The OpenAR page has a Describe panel. Keyboard and screen reader behaviour of that page has not been checked by the Atlas."
+  },
+  "alternatives": [
+   {
+    "type": "text",
+    "title": "Read about the bobcat on this page",
+    "url": "index.html?poi=bobcat-ar",
+    "description": "The description and credits are in the panel above."
+   }
+  ],
+  "provenance": {
+   "location": "The pin is on the Blue Trail line of the DWELL Lab map and is illustrative. It is not a wildlife sighting, a den or a survey location.",
+   "models": "Model by DWELL Lab 3D Production (Nature Assets Volume 6, adult bobcat, alert). Illustrative, not surveyed or measured."
+  },
+  "license": {
+   "status": "not yet assigned",
+   "notes": ""
+  },
+  "sources": [],
+  "related": []
  }
 ]

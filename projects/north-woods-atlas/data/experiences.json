@@ -535,5 +535,31 @@
     "url": "https://storymaps.arcgis.com/stories/c49a5d38e55241c0b5ac90bd0a7a7943"
    }
   ]
+ },
+ {
+  "id": "cinnamon-fern",
+  "title": "Cinnamon fern",
+  "category": "Plants",
+  "color": "#7fc47f",
+  "lon": -71.527721,
+  "lat": 41.494236,
+  "description": "Meet a cinnamon fern (Osmundastrum cinnamomeum), a fern of wet woods. This spot on the Blue Trail is illustrative. It is not a record of a plant growing here.",
+  "status": "Demo · illustrative location",
+  "symbol": "♣",
+  "url": "experiences/cinnamon_fern/index.html?mode=preview&poi=cinnamon-fern",
+  "sources": []
+ },
+ {
+  "id": "bobcat-ar",
+  "title": "Bobcat",
+  "category": "Wildlife",
+  "color": "#c98a4b",
+  "lon": -71.528303,
+  "lat": 41.492815,
+  "description": "Meet an adult bobcat (Lynx rufus), a shy, mostly solitary wild cat. Bobcats are seldom seen. This spot on the Blue Trail is illustrative. It is not a wildlife sighting, a den or a survey location.",
+  "status": "Demo · illustrative location",
+  "symbol": "♠",
+  "url": "experiences/bobcat_ar/index.html?mode=preview&poi=bobcat-ar",
+  "sources": []
  }
 ]

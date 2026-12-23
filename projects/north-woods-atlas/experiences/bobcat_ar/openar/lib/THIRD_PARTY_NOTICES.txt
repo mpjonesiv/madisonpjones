@@ -1,0 +1,48 @@
+THIRD-PARTY SOFTWARE USED BY THIS OPENAR EXPERIENCE
+====================================================
+
+This folder contains software written by other people. Their notices follow.
+Keep this file with the other files in this folder when you copy or publish it.
+This is a technical record, not legal advice.
+
+1. A-Frame 1.3.0  (aframe-1.3.0.min.js)
+   MIT licence. Copyright 2015-2017 A-Frame authors.
+   https://github.com/aframevr/aframe
+
+2. three.js r137  (bundled inside the A-Frame file)
+   MIT licence. Copyright 2010-2022 three.js authors.
+   https://github.com/mrdoob/three.js
+
+3. AR.js 3.4.5, A-Frame build  (aframe-ar-3.4.5.js, camera_para.dat)
+   MIT licence. Copyright (c) 2020 AR.js.
+   https://github.com/AR-js-org/AR.js
+
+4. ARToolKit (compiled into aframe-ar-3.4.5.js, from the artoolkit5-js port)
+   GNU Lesser General Public License version 3 or later, with an additional
+   permission (see the licence of that project). This experience uses an LGPL library.
+   The library is kept as a separate file, aframe-ar-3.4.5.js, loaded by a script tag,
+   so you can replace it with another version.
+   Licence text: https://www.gnu.org/licenses/lgpl-3.0.html
+   Source code:  https://github.com/AR-js-org/artoolkit5-js
+
+MIT LICENCE TEXT (applies to items 1, 2 and 3, each with its own copyright line above)
+-----------------------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be included in all copies
+or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The OpenAR files in the folder above this one (openar-*.js, openar.css) have no licence
+chosen yet by the project owner.

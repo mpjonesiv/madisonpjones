@@ -1,0 +1,23 @@
+{
+  "openar": "0.1",
+  "title": "Cinnamon fern",
+  "description": "A 3D model of a cinnamon fern (Osmundastrum cinnamomeum), a fern of wet woods. An illustrative model, not a record of a plant at this spot.",
+  "language": "en",
+  "version": "0.1.0",
+  "author": "DWELL Lab, University of Rhode Island (demonstration, unpublished)",
+  "credits": "Model: DWELL Lab 3D Production, Nature Assets Volume 15 (cinnamon fern, summer, mobile version). Illustrative, not a species observation.",
+  "marker": { "pattern": "marker/marker.patt", "sizeMeters": 0.05946, "patternRatio": 0.5 },
+  "scene": { "scale": 0.25 },
+  "preview": { "background": "#dbe9f6" },
+  "ui": { "accentColor": "#2f6b4f" },
+  "objects": [
+    {
+      "id": "cinnamon_fern",
+      "type": "model",
+      "src": "assets/cinnamon_fern_summer_mobile.glb",
+      "fit": 1.4,
+      "label": "Cinnamon fern in summer: a crown of arching green fronds",
+      "description": "A cinnamon fern in summer, a crown of long arching fronds. Illustrative model made by DWELL Lab 3D Production. It is not a record of a plant growing at this spot."
+    }
+  ]
+}

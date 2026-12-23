@@ -1,0 +1,33 @@
+{
+  "openar": "0.1",
+  "title": "Bobcat",
+  "description": "A 3D model of an adult bobcat (Lynx rufus). An illustrative model, not a record of an animal at this spot.",
+  "language": "en",
+  "version": "0.1.0",
+  "author": "DWELL Lab, University of Rhode Island (demonstration, unpublished)",
+  "credits": "Model: DWELL Lab 3D Production, Nature Assets Volume 6 (bobcat, adult, alert). Illustrative, not a wildlife sighting.",
+  "marker": {
+    "pattern": "marker/marker.patt",
+    "sizeMeters": 0.05946,
+    "patternRatio": 0.5
+  },
+  "scene": {
+    "scale": 0.25
+  },
+  "preview": {
+    "background": "#dbe9f6"
+  },
+  "ui": {
+    "accentColor": "#2f6b4f"
+  },
+  "objects": [
+    {
+      "id": "bobcat_ar",
+      "type": "model",
+      "src": "assets/bobcat_adult_alert.glb",
+      "fit": 1.2,
+      "label": "Adult bobcat, alert: a mottled coat, short tail and tufted ears",
+      "description": "An adult bobcat with a mottled coat, short tail, tufted ears and a ruff of fur on the cheeks. Illustrative model made by DWELL Lab 3D Production. It is not a record of an animal at this spot."
+    }
+  ]
+}

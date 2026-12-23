@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bobcat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="openar/openar.css?v=0.2.0">
+  <script src="openar/lib/aframe-1.3.0.min.js?v=0.2.0"></script>
+  <!-- The AR library (openar/lib/aframe-ar-3.4.5.js) is loaded later, only if the person chooses "Play with the camera". -->
+</head>
+<body>
+  <div id="openar"></div>
+  <noscript><p style="padding:1rem">This AR experience needs JavaScript.</p></noscript>
+  <script src="atlas-launch.js?v=0.2.0"></script>
+  <script src="openar/openar-validate.js?v=0.2.0"></script>
+  <script src="openar/openar-engine.js?v=0.2.0"></script>
+  <script src="openar/openar-runtime.js?v=0.2.0"></script>
+  <script>OpenAR.boot({ config: 'experience.json', version: '0.1.0' });</script>
+</body>
+</html>
