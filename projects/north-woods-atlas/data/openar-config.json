@@ -1,5 +1,6 @@
 {
  "schemaVersion": 1,
+ "_about": "Where AR experiences open. All paths are relative to the atlas root (the folder holding index.html). See EXPERIENCE_REGISTRY.md.",
  "launchBase": "experiences",
  "allowedHttpsHosts": []
 }

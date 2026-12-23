@@ -1,0 +1,12 @@
+Google <model-viewer> 4.4.0
+Source: https://registry.npmjs.org/@google/model-viewer/-/model-viewer-4.4.0.tgz (file dist/model-viewer.min.js, unmodified)
+Project: https://github.com/google/model-viewer
+Licence: Apache License 2.0. Full text: LICENSE.txt in this folder. Copyright 2019 Google LLC.
+
+The minified file bundles these libraries, which keep their own licences:
+- three.js: MIT licence, Copyright 2010-2024 three.js authors. https://github.com/mrdoob/three.js
+- Lit (lit, lit-html, lit-element, @lit/reactive-element): BSD-3-Clause, Copyright 2017 Google LLC. https://github.com/lit/lit
+- @monogrid/gainmap-js: MIT licence, Copyright MONOGRID. https://github.com/MONOGRID/gainmap-js
+Their licence texts are reproduced in the comment headers inside model-viewer.min.js where the publisher kept them.
+
+Used by experiences/bobcat_ar/place.html through experiences/spatial/spatial-placement.js.

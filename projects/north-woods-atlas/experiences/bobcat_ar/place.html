@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bobcat: place in your environment | North Woods Atlas</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; background: #1d2420; color: #eef2ec; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  h1 { font-size: 1.35rem; margin: 16px 0 4px; }
+  p { line-height: 1.45; }
+  #stage { position: relative; height: min(62vh, 520px); background: #2b342e; border-radius: 10px; overflow: hidden; }
+  model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+  .place-ar, .btn { font: inherit; font-size: 1rem; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 0; background: #f2c14e; color: #1d2420; cursor: pointer; }
+  .place-ar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); }
+  .note { font-size: .92rem; opacity: .9; }
+  #status { min-height: 1.4em; }
+  a { color: #f2c14e; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .actions a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+</head>
+<body data-experience="bobcat_ar">
+<header>
+  <h1>Bobcat: place in your environment</h1>
+  <p class="note">Illustrative model. The atlas pin is illustrative too. It is not a wildlife sighting, a den or a survey location.</p>
+</header>
+<main>
+  <div id="stage" aria-label="3D bobcat viewer"></div>
+  <p id="status" role="status" aria-live="polite">Loading the 3D model…</p>
+  <p id="scale" class="note"></p>
+  <noscript><p>This page needs JavaScript. You can read about the bobcat in the atlas.</p></noscript>
+  <div class="actions">
+    <a id="back" href="../../index.html?poi=bobcat-ar">Back to the North Woods Atlas</a>
+    <a href="index.html?mode=preview">Open the marker / on-screen version (OpenAR)</a>
+  </div>
+  <p class="note">On a supported phone the button opens your camera and lets you put the bobcat on the ground. The camera view stays on your device. Nothing is uploaded and no account is needed.</p>
+</main>
+<footer><p class="note">Viewer: Google model-viewer (Apache-2.0), served from this site. Notices: <a href="../../vendor/model-viewer/NOTICE.txt">vendor/model-viewer/NOTICE.txt</a>.</p></footer>
+<script type="module">
+import { getProvider } from '../spatial/spatial-placement.js';
+const $ = s => document.querySelector(s), status = t => { $('#status').textContent = t; };
+const id = document.body.dataset.experience;
+try {
+  const links = await (await fetch('../../data/openar-links.json')).json();
+  const rec = links.find(l => l.experienceId === id);
+  const sp = rec && rec.spatialPlacement;
+  if (!sp) throw new Error('no spatial placement in the registry');
+  const p = getProvider(sp.provider);
+  if (!p) throw new Error('unknown provider ' + sp.provider);
+  await p.load(new URL('../../vendor/model-viewer/model-viewer.min.js', location.href).href);
+  const ctl = await p.mount($('#stage'), { ...sp, alt: rec.preview && rec.preview.alt, poster: sp.poster });
+  window.__placement = ctl;
+  const d = ctl.dimensions();
+  $('#scale').textContent = d ? (ctl.scale.lifeSize
+    ? `Life size: about ${d.y.toFixed(2)} m tall and ${Math.max(d.x, d.z).toFixed(2)} m long. In AR it stays at this size.`
+    : `Model size ${d.y.toFixed(2)} m × ${Math.max(d.x, d.z).toFixed(2)} m does not match a real bobcat, so you can resize it in AR.`) : '';
+  if (await ctl.canPlace()) status('Ready. Tap “Place in your environment”, then point your camera at open ground.');
+  else { status('AR placement is not available on this device or browser. You can still turn and zoom the 3D bobcat here.'); document.body.classList.add('no-ar'); const b = document.querySelector('.place-ar'); if (b) b.hidden = true; }
+  ctl.onStatus(s => { if (s === 'failed') status('AR could not start. Try open, well-lit ground, or use the on-screen view.'); if (s === 'session-started') status('Move your phone slowly to find the ground, then tap to place.'); });
+} catch (e) {
+  status('The 3D placement view could not load (' + e.message + '). Use the links below.');
+}
+</script>
+</body>
+</html>

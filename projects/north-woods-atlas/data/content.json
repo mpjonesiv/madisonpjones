@@ -1,5 +1,6 @@
 {
  "schemaVersion": 1,
+ "_about": "Story content registry. Areas are the chapters of the documentary. Items are what each chapter holds. Any media type fits (see MEDIA_INTEGRATION_GUIDE.md). Items link to a map POI only when the source supports it; otherwise poiId is null and the item is not placed on the map. AR experiences are described in openar-links.json and only referenced here by experienceId.",
  "verifiedOn": "2026-12-21",
  "areas": [
   {
@@ -50,14 +51,14 @@
    "order": 7,
    "title": "The North Woods Sound",
    "tagline": "A soundscape of the forest",
-   "summary": "A soundscape recording of the North Woods. It is not available yet."
+   "summary": "A soundscape recording of the North Woods. The recording is not supplied yet."
   },
   {
    "id": "field-footage",
    "order": 8,
    "title": "Drone and field research footage",
    "tagline": "Short excerpts from the air and in the field",
-   "summary": "Short, captioned video excerpts of the North Woods from drone and field research. Nothing is available yet."
+   "summary": "Short, captioned video excerpts of the North Woods from drone and field research. The footage and editorial selections are not supplied yet."
   },
   {
    "id": "about-the-project",
@@ -78,7 +79,7 @@
    "summary": "Introduces the narrator and the story. Opens on the original DWELL Lab page.",
    "location": {
     "poiId": "poi2",
-    "confidence": "DWELL Lab map",
+    "confidence": "user-mapped (DWELL map)",
     "note": "Placed where the DWELL Lab map places it."
    },
    "links": [
@@ -125,7 +126,7 @@
    "summary": "The first part of the story. Opens on the original DWELL Lab page.",
    "location": {
     "poiId": "poi3",
-    "confidence": "DWELL Lab map",
+    "confidence": "user-mapped (DWELL map)",
     "note": "Placed where the DWELL Lab map places it."
    },
    "links": [
@@ -172,7 +173,7 @@
    "summary": "The second part of the story. Opens on the original DWELL Lab page.",
    "location": {
     "poiId": "poi4",
-    "confidence": "DWELL Lab map",
+    "confidence": "user-mapped (DWELL map)",
     "note": "Placed where the DWELL Lab map places it."
    },
    "links": [
@@ -219,7 +220,7 @@
    "summary": "The third and last part of the story. Opens on the original DWELL Lab page.",
    "location": {
     "poiId": "poi5",
-    "confidence": "DWELL Lab map",
+    "confidence": "user-mapped (DWELL map)",
     "note": "Placed where the DWELL Lab map places it."
    },
    "links": [
@@ -263,7 +264,7 @@
    "type": "ar",
    "status": "forthcoming",
    "title": "Track Changes in AR",
-   "summary": "The seasonal AR experience, made with OpenAR, is in development and cannot be opened yet.",
+   "summary": "The seasonal AR experience made with OpenAR. The launch path is pending, so it cannot be opened yet.",
    "experienceId": "track_changes",
    "location": {
     "poiId": "tracks",
@@ -273,15 +274,15 @@
    "links": [],
    "credits": [],
    "rights": {
-    "status": "not yet cleared",
-    "notes": ""
+    "status": "pending",
+    "notes": "Rights to scans and models are pending owner review."
    },
    "accessibility": {
     "textAlternative": true,
     "note": "A text version and a 3D demonstration work without a camera."
    },
    "provenance": {
-    "source": "this atlas",
+    "source": "openar-links.json (track_changes)",
     "verifiedOn": "2026-12-21"
    }
   },
@@ -314,7 +315,7 @@
    ],
    "rights": {
     "status": "atlas-original",
-    "notes": ""
+    "notes": "Written for the atlas. Ecology review pending."
    },
    "accessibility": {
     "textAlternative": true
@@ -420,7 +421,7 @@
     "display": "October 16 and 17, 8:00 am to 5:00 pm (rain date October 18). Year not printed on the page.",
     "start": null,
     "end": null,
-    "note": "The year is not printed on the page."
+    "note": "The page does not state the year. The DWELL news list places it before the October 22, 2024 article, which describes a two-day Write Out in the North Woods. Confirm with the organizers."
    },
    "location": {
     "poiId": null,
@@ -747,7 +748,7 @@
    "type": "resource",
    "status": "forthcoming",
    "title": "The published field guide",
-   "summary": "The guide itself is not linked here yet.",
+   "summary": "The guide itself is not linked yet. The link will be added when DWELL Lab supplies the official address.",
    "location": {
     "poiId": null,
     "confidence": "none",
@@ -756,12 +757,12 @@
    "links": [],
    "credits": [],
    "rights": {
-    "status": "not yet cleared",
-    "notes": ""
+    "status": "pending",
+    "notes": "No address supplied."
    },
    "accessibility": {},
    "provenance": {
-    "source": "to be added",
+    "source": "pending",
     "verifiedOn": "2026-12-21"
    }
   },
@@ -775,7 +776,7 @@
    "summary": "The DWELL Lab map of the tour's points of interest along the Blue Trail, as linked from the North Woods Project page. The atlas uses the same map as the source of the Blue Trail and POIs 1 to 5.",
    "location": {
     "poiId": "poi1",
-    "confidence": "DWELL Lab map",
+    "confidence": "user-mapped (DWELL map)",
     "note": "The tour begins at POI 1, Tour introduction."
    },
    "links": [
@@ -798,7 +799,7 @@
    ],
    "rights": {
     "status": "link-only",
-    "notes": ""
+    "notes": "Confirm DWELL permission before the map extract is redistributed. The atlas links to it."
    },
    "accessibility": {},
    "provenance": {
@@ -817,7 +818,7 @@
    "provider": "Adobe Aero",
    "location": {
     "poiId": "poi1",
-    "confidence": "DWELL Lab map",
+    "confidence": "user-mapped (DWELL map)",
     "note": "The sign is at the tour introduction."
    },
    "links": [
@@ -835,7 +836,7 @@
    ],
    "rights": {
     "status": "link-only",
-    "notes": ""
+    "notes": "Ask DWELL Lab whether the experience has moved."
    },
    "accessibility": {
     "note": "Needs a phone and the app."
@@ -892,18 +893,214 @@
    "experienceId": null,
    "location": {
     "poiId": "poi1",
-    "confidence": "DWELL Lab map",
+    "confidence": "user-mapped (DWELL map)",
     "note": ""
    },
    "links": [],
    "credits": [],
    "rights": {
-    "status": "not yet cleared",
+    "status": "pending",
     "notes": ""
    },
    "accessibility": {},
    "provenance": {
-    "source": "to be added",
+    "source": "pending",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "voices_still",
+   "area": "voices",
+   "order": 1,
+   "type": "interview",
+   "status": "forthcoming",
+   "title": "Brett Still",
+   "summary": "Interview recorded in June 2022. The transcript and editorial selection are pending.",
+   "participants": [
+    {
+     "name": "Brett Still",
+     "role": "Listed as a North Woods Project faculty collaborator (NRS) on the DWELL Lab project page"
+    }
+   ],
+   "recordedOn": {
+    "display": "June 2022",
+    "start": null
+   },
+   "part": null,
+   "topics": null,
+   "quotations": null,
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No place is associated yet."
+   },
+   "media": {
+    "kind": null,
+    "src": null,
+    "poster": null,
+    "durationSeconds": null,
+    "captionsSrc": null,
+    "transcriptSrc": null
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "pending",
+    "notes": "Consent and release for public use to be confirmed with each participant."
+   },
+   "accessibility": {
+    "transcript": "pending",
+    "captions": "pending"
+   },
+   "provenance": {
+    "source": "owner report",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "voices_meyerson_1",
+   "area": "voices",
+   "order": 2,
+   "type": "interview",
+   "status": "forthcoming",
+   "title": "Laura Meyerson, Part 1",
+   "summary": "Interview recorded in June 2022. The transcript and editorial selection are pending.",
+   "participants": [
+    {
+     "name": "Laura Meyerson",
+     "role": null
+    }
+   ],
+   "recordedOn": {
+    "display": "June 2022",
+    "start": null
+   },
+   "part": 1,
+   "topics": null,
+   "quotations": null,
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No place is associated yet."
+   },
+   "media": {
+    "kind": null,
+    "src": null,
+    "poster": null,
+    "durationSeconds": null,
+    "captionsSrc": null,
+    "transcriptSrc": null
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "pending",
+    "notes": "Consent and release for public use to be confirmed with each participant."
+   },
+   "accessibility": {
+    "transcript": "pending",
+    "captions": "pending"
+   },
+   "provenance": {
+    "source": "owner report",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "voices_meyerson_2",
+   "area": "voices",
+   "order": 3,
+   "type": "interview",
+   "status": "forthcoming",
+   "title": "Laura Meyerson, Part 2",
+   "summary": "Interview recorded in June 2022. The transcript and editorial selection are pending.",
+   "participants": [
+    {
+     "name": "Laura Meyerson",
+     "role": null
+    }
+   ],
+   "recordedOn": {
+    "display": "June 2022",
+    "start": null
+   },
+   "part": 2,
+   "topics": null,
+   "quotations": null,
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No place is associated yet."
+   },
+   "media": {
+    "kind": null,
+    "src": null,
+    "poster": null,
+    "durationSeconds": null,
+    "captionsSrc": null,
+    "transcriptSrc": null
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "pending",
+    "notes": "Consent and release for public use to be confirmed with each participant."
+   },
+   "accessibility": {
+    "transcript": "pending",
+    "captions": "pending"
+   },
+   "provenance": {
+    "source": "owner report",
+    "verifiedOn": "2026-12-21"
+   }
+  },
+  {
+   "id": "voices_peach",
+   "area": "voices",
+   "order": 4,
+   "type": "interview",
+   "status": "forthcoming",
+   "title": "Michelle Peach",
+   "summary": "Interview recorded in June 2022. The transcript and editorial selection are pending.",
+   "participants": [
+    {
+     "name": "Michelle Peach",
+     "role": "Listed as a North Woods Project faculty collaborator (NRS) on the DWELL Lab project page"
+    }
+   ],
+   "recordedOn": {
+    "display": "June 2022",
+    "start": null
+   },
+   "part": null,
+   "topics": null,
+   "quotations": null,
+   "location": {
+    "poiId": null,
+    "confidence": "none",
+    "note": "No place is associated yet."
+   },
+   "media": {
+    "kind": null,
+    "src": null,
+    "poster": null,
+    "durationSeconds": null,
+    "captionsSrc": null,
+    "transcriptSrc": null
+   },
+   "links": [],
+   "credits": [],
+   "rights": {
+    "status": "pending",
+    "notes": "Consent and release for public use to be confirmed with each participant."
+   },
+   "accessibility": {
+    "transcript": "pending",
+    "captions": "pending"
+   },
+   "provenance": {
+    "source": "owner report",
     "verifiedOn": "2026-12-21"
    }
   },
@@ -914,7 +1111,7 @@
    "type": "drone-video",
    "status": "forthcoming",
    "title": "Drone and field research footage",
-   "summary": "Short excerpts will be added when they are ready.",
+   "summary": "Short excerpts will be added when the footage and the editorial selections are supplied.",
    "location": {
     "poiId": null,
     "confidence": "none",
@@ -933,15 +1130,15 @@
    "links": [],
    "credits": [],
    "rights": {
-    "status": "not yet cleared",
-    "notes": ""
+    "status": "pending",
+    "notes": "People filmed, and the sites, need review before release."
    },
    "accessibility": {
     "captions": "pending",
     "transcript": "pending"
    },
    "provenance": {
-    "source": "DWELL Lab project information",
+    "source": "owner report",
     "verifiedOn": "2026-12-21"
    }
   },
@@ -1062,7 +1259,7 @@
    "type": "audio",
    "status": "forthcoming",
    "title": "The North Woods Sound",
-   "summary": "The recording is not available yet. This page will offer a player, a description and credits when it is.",
+   "summary": "The recording and its description are not supplied yet. When they arrive, this page will show a player, a description, credits and a transcript if there is one.",
    "description": null,
    "recordedOn": null,
    "location": {
@@ -1082,59 +1279,14 @@
    "links": [],
    "credits": [],
    "rights": {
-    "status": "not yet cleared",
+    "status": "pending",
     "notes": ""
    },
    "accessibility": {
     "transcript": "pending (optional for a soundscape; a written description is needed)"
    },
    "provenance": {
-    "source": "DWELL Lab project information",
-    "verifiedOn": "2026-12-21"
-   }
-  },
-  {
-   "id": "voices_forthcoming",
-   "area": "voices",
-   "order": 1,
-   "type": "interview",
-   "status": "forthcoming",
-   "title": "Interviews recorded in June 2022",
-   "summary": "Details, transcripts and excerpts will be added when they are ready.",
-   "participants": [
-    {
-     "name": "Participants will be named when they have agreed",
-     "role": null
-    }
-   ],
-   "recordedOn": {
-    "display": "June 2022",
-    "start": null
-   },
-   "topics": null,
-   "quotations": null,
-   "location": {
-    "poiId": null,
-    "confidence": "none",
-    "note": "No place is associated yet."
-   },
-   "media": {
-    "kind": null,
-    "src": null,
-    "poster": null,
-    "durationSeconds": null,
-    "captionsSrc": null,
-    "transcriptSrc": null
-   },
-   "links": [],
-   "credits": [],
-   "rights": {
-    "status": "not yet cleared",
-    "notes": ""
-   },
-   "accessibility": {},
-   "provenance": {
-    "source": "DWELL Lab project information",
+    "source": "owner report",
     "verifiedOn": "2026-12-21"
    }
   }

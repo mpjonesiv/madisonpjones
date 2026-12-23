@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "north-woods",
+  "title": "North Woods Atlas",
+  "brand": { "name": "DWELL LAB", "mark": "\u25d2", "accent": "#d3e99a" },
+  "geography": {
+    "crs": "EPSG:4326",
+    "center": [-71.5249, 41.49475],
+    "metersPerDegree": 111320,
+    "worldUnitsPerApproxMeter": 0.105,
+    "bounds": { "x": 116, "z": 84 }
+  },
+  "views": ["overview", "ground", "plan", "list"],
+  "initialView": "overview",
+  "defaultTheme": "Summer",
+  "themes": ["Spring", "Summer", "Autumn", "Winter"],
+  "poiData": "../../data/experiences.json",
+  "layers": [
+    { "id": "dwell-routes", "type": "local-geojson", "url": "../../data/dwell-trails.geojson", "confidence": "user-mapped", "required": true, "redistribution": "confirm DWELL permission before public release" },
+    { "id": "published-trails", "type": "remote-geojson", "url": "https://services5.arcgis.com/ilvOamkQCWQM5KB8/ArcGIS/rest/services/Historical_Features_in_URI_North_Woods_WFL1/FeatureServer/0/query?where=1%3D1&outFields=Trail_Name&outSR=4326&f=geojson", "confidence": "unnamed public linework", "required": false, "redistribution": "runtime only; license unstated" },
+    { "id": "walls", "type": "remote-geojson", "url": "https://services5.arcgis.com/ilvOamkQCWQM5KB8/ArcGIS/rest/services/Historical_Features_in_URI_North_Woods_WFL1/FeatureServer/6", "module": "../../heritage.js", "confidence": "candidate digitized LiDAR walls", "required": false, "redistribution": "runtime only; license unstated" },
+    { "id": "terrain", "type": "procedural", "module": "../../landscape.js", "confidence": "illustrative relief and trees", "required": true },
+    { "id": "campus-west", "type": "schematic", "module": "../../campus.js", "confidence": "approximate screenshots, first pool boundary illustrative", "required": true }
+  ],
+  "notes": "Read by core/project-config.js (phase A). The live pages do not read this file yet. landscape.js still holds the same numbers; tests/core-parity.test.mjs keeps them equal. Paths are relative to this file."
+}
