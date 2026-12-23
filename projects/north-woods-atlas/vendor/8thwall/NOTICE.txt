@@ -1,0 +1,8 @@
+This product includes the XR Engine software developed by Niantic Spatial, Inc.
+Copyright © 2026 Niantic Spatial, Inc. All rights reserved.
+License: XR Engine License Agreement, full text in LICENSE (this folder) and at https://github.com/8thwall/engine/blob/main/LICENSE
+The software is provided "as is", without warranty; see the disclaimer of warranties in LICENSE.
+
+Files: xr.js and xr-slam.js from the npm package @8thwall/engine-binary 1.0.0 (dist/), copied unmodified.
+README.md and package.json are the package's own files. Do not edit, minify or re-bundle xr.js or xr-slam.js.
+The North Woods Atlas is not connected with, sponsored or endorsed by Niantic Spatial.

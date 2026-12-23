@@ -1,0 +1,38 @@
+<!doctype html>
+<!--This product includes the XR Engine software developed by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. License: https://github.com/8thwall/engine/blob/main/LICENSE (full text and warranty disclaimer: ../../vendor/8thwall/LICENSE)-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painted turtle: browser AR | North Woods Atlas</title>
+<link rel="icon" href="data:,">
+<script src="lib/aframe-1.3.0.min.js"></script>
+<script src="../../vendor/8thwall/xr.js" async data-preload-chunks="slam"></script>
+<script src="../slam/xr8-tap-place.js"></script>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .ui { position: fixed; left: 0; right: 0; z-index: 10; padding: 10px 14px; background: rgba(20, 28, 22, .82); color: #eef2ec; font-size: .95rem; line-height: 1.4; }
+  .top { top: 0; } .bottom { bottom: 0; font-size: .78rem; }
+  .ui a { color: #f2c14e; display: inline-flex; align-items: center; min-height: 44px; margin-right: 14px; }
+  #info { position: fixed; left: 12px; right: 12px; bottom: 70px; z-index: 11; padding: 14px; border-radius: 10px; background: #f6f1e4; color: #1d2420; }
+  #xrfail { position: fixed; inset: 30% 12px auto; z-index: 12; padding: 16px; border-radius: 10px; background: #f6f1e4; color: #1d2420; }
+</style>
+</head>
+<body>
+<div class="ui top"><strong>Painted turtle (browser AR, experimental)</strong>
+  <div id="xrstatus" role="status" aria-live="polite">Starting the camera… Allow camera access when asked.</div>
+  <a href="../../index.html?poi=painted-turtle-slam">Back to the North Woods Atlas</a><a href="index.html">3D view without camera</a>
+</div>
+<div id="info" hidden><strong>Painted turtle (Chrysemys picta)</strong><br>A native turtle of ponds and slow streams. It basks on logs in the sun. Its shell is about 10 to 25 cm long, and this model is life size. Illustrative model, not a sighting.</div>
+<div id="xrfail" hidden><strong>Browser AR is not available here.</strong><br>It needs a recent phone browser with camera access over HTTPS. <a href="index.html">Open the 3D view instead</a> or <a href="../../index.html?poi=painted-turtle-slam">go back to the atlas</a>.</div>
+<a-scene xrweb="allowedDevices: mobile; scale: absolute" xr8-tap-place="model: #turtle; scale: 1" renderer="colorManagement: true" shadow="type: pcfsoft"
+  vr-mode-ui="enabled: false" loading-screen="enabled: false">
+  <a-assets><a-asset-item id="turtle" src="assets/painted_turtle.glb"></a-asset-item></a-assets>
+  <a-camera position="0 1.5 0" raycaster="objects: .cantap" cursor="fuse: false; rayOrigin: mouse"></a-camera>
+  <a-entity light="type: directional; intensity: 0.8; castShadow: true" position="1 4.3 2.5"></a-entity>
+  <a-light type="ambient" intensity="0.7"></a-light>
+  <a-plane class="ground cantap" rotation="-90 0 0" width="200" height="200" material="shader: shadow; transparent: true; opacity: 0.35" shadow></a-plane>
+</a-scene>
+<div class="ui bottom">AR engine: 8th Wall XR Engine by Niantic Spatial, Inc., under the <a href="../../vendor/8thwall/LICENSE">XR Engine License Agreement</a> (provided as is, without warranty). Camera images stay on your phone.</div>
+</body>
+</html>

@@ -108,13 +108,14 @@ export function buildPanel(records, ctx, docBase) {
     // launch control
     const act = el('div', 'arexp-actions'); const st = el('p', 'arexp-status', 'AR experience: ' + out.statusLabel); st.id = 'arst-' + (link.experienceId || 'x'); act.append(st);
     if (out.available) {
-      const a = el('a', 'arexp-launch', 'Launch AR experience'); a.href = out.href; act.append(a);
+      const a = el('a', 'arexp-launch', typeof link.launchLabel === 'string' && link.launchLabel ? link.launchLabel : 'Launch AR experience'); a.href = out.href; act.append(a);
       const sp = link.spatialPlacement; // optional markerless placement page next to the OpenAR entry point
       if (sp && typeof sp.path === 'string' && isRelativeSafe(sp.path) && !/^[\/.]/.test(sp.path)) {
         const w = el('a', 'arexp-launch arexp-place', sp.buttonLabel || 'Place in your environment'); w.href = new URL(sp.path, out.href).href; act.append(w);
         act.append(el('p', 'arexp-note', 'Opens a 3D view. On a supported phone it can put the model on the ground around you, at life size. Otherwise it stays on screen.'));
       }
-      act.append(el('p', 'arexp-note', out.preview ? 'Opens the on-screen view in a separate OpenAR page. It does not start your camera. The page has a link back to the atlas.' : 'Opens a separate OpenAR page. That page asks before using your camera, and you can view it on screen without one.'));
+      if (typeof link.launchNote === 'string' && link.launchNote) act.append(el('p', 'arexp-note', link.launchNote)); // per-record note replaces the OpenAR note
+      else act.append(el('p', 'arexp-note', out.preview ? 'Opens the on-screen view in a separate OpenAR page. It does not start your camera. The page has a link back to the atlas.' : 'Opens a separate OpenAR page. That page asks before using your camera, and you can view it on screen without one.'));
     } else {
       const b = el('button', 'arexp-launch', 'Launch AR experience'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-describedby', st.id); act.append(b);
       act.append(el('p', 'arexp-note', out.reason + ' Use the non-AR version below.'));

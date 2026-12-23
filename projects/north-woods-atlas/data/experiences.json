@@ -561,5 +561,31 @@
   "symbol": "♠",
   "url": "experiences/bobcat_ar/index.html?mode=preview&poi=bobcat-ar",
   "sources": []
+ },
+ {
+  "id": "bumble-bee-ar",
+  "title": "Common eastern bumble bee",
+  "category": "Wildlife",
+  "color": "#c98a4b",
+  "lon": -71.526931,
+  "lat": 41.492853,
+  "description": "The common eastern bumble bee (Bombus impatiens) is a native pollinator. It visits many wildflowers from spring to fall and nests in the ground. This 3D model shows its wingbeat, slowed down. The pin is an illustrative spot on the Blue Trail. It is not an observation record, a nest or a survey location.",
+  "status": "Demo · illustrative location",
+  "symbol": "✿",
+  "url": "experiences/bobcat_ar/index.html?mode=preview&poi=bobcat-ar",
+  "sources": []
+ },
+ {
+  "id": "painted-turtle-slam",
+  "title": "Painted turtle",
+  "category": "Wildlife",
+  "color": "#c98a4b",
+  "lon": -71.529881,
+  "lat": 41.493894,
+  "description": "The painted turtle (Chrysemys picta) is a native turtle of ponds, marshes and slow streams. It basks on logs and rocks on sunny days and spends winter under the mud. This experimental demo uses browser AR with world tracking: place the life-size turtle on the ground and walk around it. The pin is an illustrative spot on the Blue Trail. It is not a wildlife sighting, a nest or a survey location.",
+  "status": "Demo · illustrative location · experimental browser AR",
+  "symbol": "◉",
+  "url": "experiences/bobcat_ar/index.html?mode=preview&poi=bobcat-ar",
+  "sources": []
  }
 ]

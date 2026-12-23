@@ -32,6 +32,7 @@ registerProvider({
     const mv = document.createElement('model-viewer');
     const set = (k, v) => mv.setAttribute(k, v);
     set('src', cfg.model); set('alt', cfg.alt || '3D model');
+    if (cfg.animation) { set('animation-name', cfg.animation); set('autoplay', ''); } // loops in the browser; Quick Look plays the USDZ's own time samples
     if (cfg.iosModel) set('ios-src', cfg.iosModel); // prebuilt USDZ for Quick Look; without it model-viewer converts on the device and drops vertex colours
     if (cfg.poster) set('poster', cfg.poster);
     set('ar', ''); set('ar-modes', 'webxr scene-viewer quick-look');

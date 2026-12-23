@@ -215,5 +215,132 @@
    "iosModel": "assets/bobcat_adult_alert.usdz",
    "iosModelNote": "Built by scripts/make_bobcat_usdz.py: vertex colours baked into a texture, because Quick Look ignores vertex colours."
   }
+ },
+ {
+  "schemaVersion": 1,
+  "experienceId": "bumble_bee_ar",
+  "poiId": "bumble-bee-ar",
+  "projectId": "north-woods",
+  "title": "Common eastern bumble bee",
+  "subtitle": "A native pollinator, with a moving wingbeat",
+  "summary": "An animated 3D model of a common eastern bumble bee (Bombus impatiens). The wingbeat is slowed down so you can see it. Turn it on the screen, or place it on the ground with your phone camera. The model and the map spot are illustrative.",
+  "publication": "preview",
+  "contentStatus": "preview",
+  "locationConfidence": "illustrative",
+  "locationAssociation": "interpretive",
+  "launchPath": "bumble_bee_ar/place.html",
+  "launchUrl": null,
+  "returnUrl": "index.html?poi=bumble-bee-ar",
+  "trackingModes": [
+   "remote-3d",
+   "world"
+  ],
+  "preview": {
+   "src": "experiences/bumble_bee_ar/preview/eastern_bumble_bee.png",
+   "alt": "Rendered picture of a bumble bee: a fuzzy black body with a yellow band, six legs and four clear wings.",
+   "caption": "Preview picture from the DWELL Lab 3D Production library (common eastern bumble bee). A model, not a photograph.",
+   "status": ""
+  },
+  "accessibility": {
+   "textAlternative": true,
+   "worksWithoutCamera": true,
+   "captionsAvailable": false,
+   "summary": "The launch link opens a 3D view that does not start the camera until you press \"Place in your environment\". The wingbeat animation loops."
+  },
+  "alternatives": [
+   {
+    "type": "text",
+    "title": "Read about the bumble bee on this page",
+    "url": "index.html?poi=bumble-bee-ar",
+    "description": "The description and credits are in the panel above."
+   }
+  ],
+  "provenance": {
+   "location": "The pin is on the Blue Trail line of the DWELL Lab map and is illustrative. It is not an observation record, a nest or a survey location.",
+   "models": "Model by DWELL Lab 3D Production (Nature Assets, common eastern bumble bee, wingbeat animation slowed for demonstration). Illustrative, not surveyed or measured."
+  },
+  "license": {
+   "status": "not yet assigned",
+   "notes": ""
+  },
+  "sources": [],
+  "related": [],
+  "spatialPlacement": {
+   "provider": "model-viewer",
+   "model": "assets/eastern_bumble_bee.glb",
+   "iosModel": "assets/eastern_bumble_bee.usdz",
+   "poster": "preview/eastern_bumble_bee.png",
+   "placement": "floor",
+   "scale": 1,
+   "animation": "Wingbeat",
+   "buttonLabel": "Place in your environment",
+   "expectedSize": {
+    "heightM": [
+     0.008,
+     0.03
+    ],
+    "lengthM": [
+     0.02,
+     0.05
+    ],
+    "basis": "Worker body 1-1.6 cm long; about 3-4 cm across the open wings. The GLB measures 3.5 cm wide, 1.4 cm tall, 3.1 cm long, in metres, so it is used at scale 1."
+   },
+   "iosModelNote": "Built by scripts/make_animated_usdz.py: vertex colours baked into a texture, wingbeat as time-sampled transforms."
+  },
+  "launchLabel": "Open 3D view and AR placement",
+  "launchNote": "Opens a 3D view with the moving wingbeat. It does not start your camera until you press \"Place in your environment\". On iPhone this opens AR Quick Look; on Android, Scene Viewer or WebXR."
+ },
+ {
+  "schemaVersion": 1,
+  "experienceId": "painted_turtle_slam",
+  "poiId": "painted-turtle-slam",
+  "projectId": "north-woods",
+  "title": "Painted turtle",
+  "subtitle": "Experimental browser AR with world tracking",
+  "summary": "A life-size 3D painted turtle (Chrysemys picta). Browser AR uses your camera to track the ground, so the turtle stays in place while you walk around it. Model and map spot are illustrative.",
+  "publication": "preview",
+  "contentStatus": "preview",
+  "locationConfidence": "illustrative",
+  "locationAssociation": "interpretive",
+  "launchPath": "turtle_slam/ar.html",
+  "launchUrl": null,
+  "returnUrl": "index.html?poi=painted-turtle-slam",
+  "trackingModes": [
+   "world",
+   "remote-3d"
+  ],
+  "preview": {
+   "src": "experiences/turtle_slam/preview/painted_turtle.png",
+   "alt": "Rendered picture of a painted turtle: a dark, smooth shell with red edges and yellow stripes on the head and legs.",
+   "caption": "Preview picture from the DWELL Lab 3D Production library (painted turtle). A model, not a photograph.",
+   "status": ""
+  },
+  "accessibility": {
+   "textAlternative": true,
+   "worksWithoutCamera": true,
+   "captionsAvailable": false,
+   "summary": "Browser AR needs the camera. The \"3D view without camera\" link shows the same model on screen. The tap card has a short text description."
+  },
+  "alternatives": [
+   {
+    "type": "3d",
+    "title": "3D view without camera",
+    "url": "experiences/turtle_slam/index.html",
+    "description": "Turn and zoom the turtle on screen."
+   }
+  ],
+  "provenance": {
+   "location": "The pin is on the Blue Trail line of the DWELL Lab map and is illustrative. It is not a wildlife sighting, a nest or a survey location.",
+   "models": "Model by DWELL Lab 3D Production (Nature Assets, painted turtle). Illustrative, not surveyed or measured.",
+   "engine": "8th Wall XR Engine binary 1.0.0 by Niantic Spatial, Inc., unmodified, under the XR Engine License Agreement (vendor/8thwall/LICENSE)."
+  },
+  "license": {
+   "status": "not yet assigned",
+   "notes": ""
+  },
+  "sources": [],
+  "related": [],
+  "launchLabel": "Launch Browser AR",
+  "launchNote": "Opens browser AR (8th Wall engine). It asks to use your camera. Camera images stay on your phone. Needs a recent phone browser over HTTPS."
  }
 ]
